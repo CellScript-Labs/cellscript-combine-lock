@@ -4,13 +4,17 @@ This experiment replays [the signed archive](../../docs/signed.json)
 with frozen [CellScript](compiler.rev) and [Rust SDK](sdk.rev) Git
 objects. Run from the repository root using [the baseline tools](../../README.md)
 and Node.js with built-in TypeScript support, tested at v26.13.1.
-Supply a local compiler checkout containing the research revision. A
-second argument provides a local SDK checkout, otherwise the wrapper
-fetches the pinned SDK. A research checkout may be needed for this
-compiler revision. Public CI uses the independent baseline.
+The [research commit](https://github.com/CellScript-Labs/CellScript/commit/c4a998a866828cec0de1178e6cda8c3317b345a0)
+is available in the public history of
+[`codex/grand-translation-040`](https://github.com/CellScript-Labs/CellScript/tree/codex/grand-translation-040).
+The runner always extracts the exact pin. A second argument can supply
+a local SDK checkout. Otherwise the wrapper fetches the pinned SDK.
+CI covers the baseline revision.
 
-```sh
-./research/admission/replay.sh /path/to/CellScript /path/to/ckb-sdk-rust
+```bash
+git clone --single-branch --branch codex/grand-translation-040 \
+  https://github.com/CellScript-Labs/CellScript.git target/research-compiler
+./research/admission/replay.sh target/research-compiler
 ```
 
 [Preparation](prepare.sh) extracts exact commits under the ignored
