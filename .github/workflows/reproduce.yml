@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+name: Reproduce
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CARGO_BUILD_JOBS: 4
+      CARGO_PROFILE_DEV_DEBUG: 0
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal --component rustfmt,clippy --target riscv64imac-unknown-none-elf
+      - run: rustup toolchain install 1.76.0 --profile minimal
+      - run: ./scripts/check.sh
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo clippy --locked --manifest-path adapter/Cargo.toml --release --target riscv64imac-unknown-none-elf -- -D warnings
+      - run: cargo clippy --locked --manifest-path node/Cargo.toml --all-targets -- -D warnings

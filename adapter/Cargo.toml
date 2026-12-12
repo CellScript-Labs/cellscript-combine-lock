@@ -1,0 +1,19 @@
+[workspace]
+[package]
+name = "combine-argv"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+publish = false
+license = "MIT"
+
+[dependencies]
+ckb-std = { version = "=0.17.2", default-features = false, features = ["allocator"] }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

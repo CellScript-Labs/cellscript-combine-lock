@@ -1,0 +1,51 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -3 +3 @@
+-version = 3
++version = 4
+@@ -70 +70 @@
+- "ckb-std",
++ "ckb-std 0.14.3",
+@@ -78 +78 @@
+- "ckb-std",
++ "ckb-std 0.14.3",
+@@ -87 +87 @@
+- "ckb-std",
++ "ckb-std 0.14.3",
+@@ -109 +109,2 @@
+- "ckb-std",
++ "ckb-std 0.14.3",
++ "ckb-std 0.17.2",
+@@ -186 +187 @@
+- "ckb-std",
++ "ckb-std 0.14.3",
+@@ -264,0 +266,10 @@
++name = "ckb-std"
++version = "0.17.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d399a77aef9814044db51bfd61a4aaa42ee468bfb9a13e83ba656bd95f7793ca"
++dependencies = [
++ "cc",
++ "gcd",
++]
++
++[[package]]
+@@ -328,0 +340,6 @@
++name = "gcd"
++version = "2.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1d758ba1b47b00caf47f24925c0074ecb20d6dfcffe7f6d53395c0465674841a"
++
++[[package]]
+@@ -345 +362 @@
+- "ckb-std",
++ "ckb-std 0.14.3",
+@@ -368 +385 @@
+-version = "0.2.147"
++version = "0.2.191"
+@@ -370 +387 @@
+-checksum = "b4668fb0ea861c1df094127ac5f1da3409a82116a4ba74fca2e58ef927159bb3"
++checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+@@ -379 +396 @@
+- "ckb-std",
++ "ckb-std 0.14.3",

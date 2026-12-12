@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: MIT
+// Direct Lock mode of Cryptape's ckb-combine-lock PoC, MIT 2023.
+// All coordinates below refer to the first group witness.
+module combine::policy;
+
+// Outside every possible Molecule u32 length.
+private const INVALID: u64 = 4294967296;
+
+private fn read32(offset: u64) -> u64 {
+    return witness::u32_le(source::group_input(0), offset);
+}
+
+// Canonical Molecule DynVec. The final offset is implicit.
+private fn count(start: u64, limit: u64) -> u64 {
+    if !(start + 4 <= limit) { return INVALID; }
+    if !(read32(start) == limit - start) { return INVALID; }
+    if limit == start + 4 { return 0; }
+    let first = read32(start + 4);
+    if !(first >= 8 && first % 4 == 0 && first <= limit - start) { return INVALID; }
+    return first / 4 - 1;
+}
+
+private fn item(start: u64, index: u64) -> u64 {
+    return start + read32(start + 4 + index * 4);
+}
+
+private fn boundary(start: u64, limit: u64, index: u64, length: u64) -> u64 {
+    if index + 1 == length { return limit; }
+    return item(start, index + 1);
+}
+
+// Upstream verifies the whole committed configuration, including unused
+// branches. Hash types and child references are interpreted on selection.
+private fn children(start: u64, limit: u64) -> u64 {
+    let length = count(start, limit);
+    if length == INVALID { return INVALID; }
+    for i in 0..length {
+        let p = item(start, i);
+        let end = boundary(start, limit, i, length);
+        if !(p + 53 <= end && end <= limit) { return INVALID; }
+        if !(read32(p) == end - p) { return INVALID; }
+        if !(read32(p + 4) == 16 && read32(p + 8) == 48) { return INVALID; }
+        if !(read32(p + 12) == 49) { return INVALID; }
+        if !(read32(p + 49) == end - p - 53) { return INVALID; }
+    }
+    return length;
+}
+
+private fn byte_vectors(start: u64, limit: u64) -> u64 {
+    let length = count(start, limit);
+    if length == INVALID { return INVALID; }
+    for i in 0..length {
+        let p = item(start, i);
+        let end = boundary(start, limit, i, length);
+        if !(p + 4 <= end && end <= limit) { return INVALID; }
+        if !(read32(p) == end - p - 4) { return INVALID; }
+    }
+    return length;
+}
+
+private fn dependency(code: Hash, kind: u64) -> u64 {
+    let deps = ckb::cell_count(source::cell_dep(0));
+    if !(kind <= 2) { return INVALID; }
+    for i in 0..deps {
+        let dep = source::cell_dep(i);
+        if kind == 1 {
+            if ckb::cell_has_type(dep) && ckb::cell_type_hash(dep) == code { return i; }
+        } else {
+            if ckb::cell_data_hash_field(dep) == code { return i; }
+        }
+    }
+    return deps;
+}
+
+// The shim only formats the two child strings and performs SPAWN/WAIT.
+// Its inputs are dependency index, argument range and raw witness range.
+private fn run(adapter: u64, child: u64, inner: u64) -> u64 {
+    let w = source::group_input(0);
+    let code = Hash::from_bytes(witness::bytes32(w, child + 16));
+    let dep = dependency(code, witness::byte(w, child + 48));
+    if !(dep < ckb::cell_count(source::cell_dep(0))) { return INVALID; }
+    let widths: Vec<u64> = [dep, child + 53, read32(child + 49), inner + 4, read32(inner)];
+    let mut payload: Vec<u8> = Vec::new();
+    for i in 0..5 {
+        for j in 0..4 {
+            payload.push(((widths[i] >> (24 - 8 * j)) & 255) as u8);
+        }
+    }
+    ckb::trusted_spawn_wait_cell_dep_hex4(adapter, Hash::from_bytes(b"\x8f\x0d\x42\x04\xcb\xdc\xd2\x15\x27\xca\x59\xcc\x89\x41\x2c\x08\x39\x4e\x05\xe2\x5f\x78\x20\x56\x47\xcd\xed\x98\x93\xe2\xd8\xfc"), payload, 4, 4, 4, 8);
+    return 0;
+}
+
+public lock unlock() {
+    let w = source::group_input(0);
+    let size = witness::size(w);
+    require size >= 38 && read32(0) == size;
+    require read32(4) == 16;
+    let end = read32(8);
+    require end >= 38 && end <= read32(12) && read32(12) <= size;
+    require read32(16) == end - 20;
+    require read32(20) == end - 20 && read32(24) == 16 && read32(28) == 18;
+    let config = 20 + read32(32);
+    require config >= 42 && config + 12 <= end;
+    require ckb::cell_lock_size(w) >= 85;
+    let digest = witness::blake2b_span(w, config, end - config).0;
+    for i in 0..32 {
+        require ckb::cell_lock_u8(w, 53 + i) == digest[i] as u64;
+    }
+    require read32(config) == end - config && read32(config + 4) == 12;
+    let array = config + 12;
+    let routes = config + read32(config + 8);
+    require array + 4 <= routes && routes + 4 <= end;
+    let total = children(array, routes);
+    require total != INVALID;
+    let choices = byte_vectors(routes, end);
+    require choices != INVALID;
+    let index = witness::byte(w, 36) + witness::byte(w, 37) * 256;
+    require index < choices;
+    let route = item(routes, index);
+    let required = read32(route);
+    let provided = byte_vectors(38, config);
+    require provided != INVALID;
+    require required <= provided;
+    if required > 0 {
+        let adapter = dependency(Hash::from_bytes(b"\x8f\x0d\x42\x04\xcb\xdc\xd2\x15\x27\xca\x59\xcc\x89\x41\x2c\x08\x39\x4e\x05\xe2\x5f\x78\x20\x56\x47\xcd\xed\x98\x93\xe2\xd8\xfc"), 0);
+        require adapter < ckb::cell_count(source::cell_dep(0));
+        for i in 0..required {
+            let selected = witness::byte(w, route + 4 + i);
+            require selected < total;
+            require run(adapter, item(array, selected), item(38, i)) == 0;
+        }
+    }
+    true
+}

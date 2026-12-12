@@ -1,0 +1,29 @@
+[package]
+cellscript_version = "=0.33.0-alpha.2"
+name = "combine-lock"
+version = "0.1.0"
+edition = "2027"
+entry = "src/main.cell"
+
+[dependencies]
+
+[build]
+target = "riscv64-elf"
+target_profile = "ckb"
+
+[[deploy.ckb.trusted_external_verifiers]]
+schema = "cellscript-trusted-external-verifier-v1"
+name = "child-argv"
+scope = "helper:run"
+operation = "spawn-wait"
+adapter = "hex4-v1"
+code_hash = "8f0d4204cbdcd21527ca59cc89412c08394e05e25f78205647cded9893e2d8fc"
+hash_type = "data"
+source_identity = "This repository, adapter/src/main.rs, Rust 1.97.1 and adapter/Cargo.lock"
+applicability = "Forward a selected dependency, hex ChildScript args and the original offset:size witness cursor"
+trust_basis = "Rebuild and pin the complete shim ELF. The compiler does not prove shim or child behavior."
+guarantees = ["Check the four input widths, then format exactly two child arguments", "Propagate every nonzero child result and reject syscall failures"]
+
+[environments.dev]
+chain_id = "ckb_integration_test"
+genesis_hash = "0xb1308c5915db1ae2ed1511f83daf95224bbdef11e226d7054b5720b9efee90d5"
