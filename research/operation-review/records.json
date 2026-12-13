@@ -1,0 +1,15 @@
+[
+  {
+    "entry": "combine-unlock",
+    "sha256": "104fcce4282333f978a56dfcbcdb9b915a89a003818ab29f5fbda2f398f04464",
+    "bytes": 17152,
+    "artifact": "541db8ae8a63e636798f580a4d4bd3621503c3856d934188ec82303c93b85f5f",
+    "sameAsMigration": true,
+    "bytesDelta": 0,
+    "plans": 46,
+    "plan": "334c683ba99aa5a6862c545aa3ad12d6181979159ba7307034acbd9db48be275",
+    "sites": [],
+    "passed": 3,
+    "skipped": 9
+  }
+]
