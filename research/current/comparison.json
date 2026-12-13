@@ -1,0 +1,15 @@
+{
+  "programs": [
+    {
+      "name": "combine",
+      "previous_bytes": 17232,
+      "current_bytes": 17232,
+      "delta": 0,
+      "same_elf": false,
+      "proof_records": 46
+    }
+  ],
+  "transactions": 3,
+  "admitted_per_mode": 2,
+  "outside_admission": 1
+}

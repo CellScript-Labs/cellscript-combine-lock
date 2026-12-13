@@ -1,5 +1,7 @@
 # Combine Lock in CellScript
 
+**[0.40 signed deployment](research/current/)** — Both generated SDKs reconstruct the native spend and the mixed spend with their nested Lock witnesses intact. The port-only spend falls outside native admission. The child verifier remains a trusted dependency.
+
 An independent MIT implementation of the direct Lock entry in
 [Cryptape's 2023 Combine Lock PoC](https://github.com/cryptape/ckb-combine-lock-poc/tree/446fc2a3dc1d476b35fa47e44eae9ed92c0d6179).
 The [CellScript source](combine/src/main.cell) authenticates the child

@@ -112,3 +112,7 @@ The original PoC predates final SPAWN/WAIT. The current VM's
 atomics and the host fixture dependency on an old wasm-bindgen are
 [upstream build and runtime differences](research/abi/README.md). They
 are tracked separately from compiler behavior.
+
+## 0.40 deployment identity · high migration impact
+
+Run [the signed replay](research/current/) on `b52e7e278` and compare with `c4a998a8`. The original signed archive binds a different executable. Keeping that check requires deploying the changed code and signing again. The ELF length stays at 17,232 bytes while its digest changes. The replay copies the verified executable to the relative path referenced by the bundle. Previously the isolated run could fail with a missing `combine.elf` file. Both generated SDKs reconstruct the native spend and the mixed spend with their nested Lock witnesses intact. The port-only spend falls outside native admission. The child verifier remains a trusted dependency. Retain the original code references for existing Cells and compare hashes during deployment review.
