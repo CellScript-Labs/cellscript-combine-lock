@@ -1,5 +1,7 @@
 # Combine Lock in CellScript
 
+[Signed replay on 0.40](research/checked-v17/) covers 1 entry and 46 proof records in each admission mode. Both modes passed 3 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
+
 **[0.40 signed deployment](research/admission/)** — Both generated SDKs reconstruct the native spend and the mixed spend with their nested Lock witnesses intact. The port-only spend falls outside native admission. The child verifier remains a trusted dependency.
 
 An independent MIT implementation of the direct Lock entry in

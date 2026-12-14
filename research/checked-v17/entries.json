@@ -1,0 +1,20 @@
+[
+  {
+    "path": "combine",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "combine-unlock",
+    "scope": "combine-lock",
+    "bytes": 16824,
+    "elf": "32d51f5d4394c3eb2ce9958eac2275334d105ce7a5063691739341890e684299",
+    "effects": "4833e089deef4f3a3466c36f430d50b3c1a3f3a141be9fe1fedee04b980ecf9f",
+    "plans": 46,
+    "proof": "334c683ba99aa5a6862c545aa3ad12d6181979159ba7307034acbd9db48be275",
+    "selectors": "81651aa761de90b0e66ec81ec9a9c8d13c333f2c2903bbe6ed1f85fdf26146c7",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  }
+]
