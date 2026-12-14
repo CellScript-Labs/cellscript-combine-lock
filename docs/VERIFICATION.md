@@ -73,15 +73,15 @@ starts. One VM-fault control preserves the 2023 syscall result.
 | Current Data2 group | Accepted cycles | Rejected cycles | Total cycles | Parent stack | Parent touched | Largest sum of VM touched bytes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Rust ABI port | 5,005,003 | 2,945,456 | 7,950,459 | 2,912 | 634,880 | 2,330,624 |
-| CellScript with adapter | 5,566,508 | 2,145,451 | 7,711,959 | 7,280 | 32,768 | 3,399,680 |
+| CellScript with adapter | 5,562,397 | 2,143,773 | 7,706,170 | 5,152 | 32,768 | 3,399,680 |
 
 All 16 successful and 17 rejected cases agree on the verdict. The
-33-case sum falls 3.00%. Successful paths cost 11.22% more in aggregate
-and rejected paths cost 27.16% less. The case mix is deliberately skewed
+33-case sum falls 3.07%. Successful paths cost 11.14% more in aggregate
+and rejected paths cost 27.22% less. The case mix is deliberately skewed
 toward boundaries. The three-invocation route costs 556,384 versus
-777,263 cycles. One invocation costs 234,623 versus 282,596. An explicitly
-empty route costs 74,144 versus 23,893. A 4,097-byte child argument costs
-989,995 versus 618,284. The PoC retains its original logging.
+776,574 cycles. One invocation costs 234,623 versus 282,353. An explicitly
+empty route costs 74,144 versus 23,873. A 4,097-byte child argument costs
+989,995 versus 618,041. The PoC retains its original logging.
 All failure exits differ. Multiple-failure cases can also differ in when
 they stop. For example, the native parent validates the inner vector count
 before it starts any child.
@@ -100,15 +100,15 @@ provide no host RSS or universal memory bound.
 | --- | ---: | ---: |
 | Historical parent | 91,160 | 91,201 |
 | Current Rust port | 91,000 | 91,041 |
-| Native parent | 17,232 | 17,273 |
+| Native parent | 17,152 | 17,193 |
 | Adapter | 9,368 | 9,409 |
-| Native parent and adapter | 26,600 | 26,682 |
+| Native parent and adapter | 26,520 | 26,602 |
 
 This assumes an empty-args code Lock, no Type, an 8-byte capacity and
 33 bytes of Lock fields. The [local node](SIGNED.md) funds each code Cell
 with an extra 100 CKB above ELF length. Shared child and auth binaries
 are excluded from both sides. The native and adapter binaries together
-are 70.77% smaller than the port. The historical parent's three Rust
+are 70.86% smaller than the port. The historical parent's three Rust
 modules span 248 lines. The CellScript parent uses 134 lines and the
 adapter uses 69, counting blank lines and comments. Generated Molecule
 code and support libraries are outside this measure. The native author
@@ -116,11 +116,11 @@ still maintains the table bounds, byte offsets, shim and deployment pin.
 
 The [public compiler report](compiler.json) binds exact source and
 binary digests, checker evidence, ProofPlan and effects. The independent
-checker verifies structural and typed lowering claims. The 44 covered
+checker verifies structural and typed lowering claims. The 46 covered
 records include one trusted-external claim. The checker has no internal
 proof of shim, child or signature semantics. Five contextual reads
 cover dependency cardinality, data, Type, group Lock and witness. Process
 effects are SPAWN and WAIT. Lifecycle effects are empty. The
 [separate admission replay](../research/admission/README.md) checks the
-same ELF under a newer metadata schema. Script executions remain finite
+same ELF in both assurance modes at schema 81. Script executions remain finite
 observations with no production equivalence claim.

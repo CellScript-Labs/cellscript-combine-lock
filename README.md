@@ -1,6 +1,6 @@
 # Combine Lock in CellScript
 
-**[0.40 signed deployment](research/current/)** — Both generated SDKs reconstruct the native spend and the mixed spend with their nested Lock witnesses intact. The port-only spend falls outside native admission. The child verifier remains a trusted dependency.
+**[0.40 signed deployment](research/admission/)** — Both generated SDKs reconstruct the native spend and the mixed spend with their nested Lock witnesses intact. The port-only spend falls outside native admission. The child verifier remains a trusted dependency.
 
 An independent MIT implementation of the direct Lock entry in
 [Cryptape's 2023 Combine Lock PoC](https://github.com/cryptape/ckb-combine-lock-poc/tree/446fc2a3dc1d476b35fa47e44eae9ed92c0d6179).
@@ -32,14 +32,14 @@ endorsement, audit or production approval.
 | [Current VM](docs/results.json) | 33 of 33 paired verdicts match the port, with 16 acceptances and 17 rejections |
 | [Signed local CKB](docs/SIGNED.md) | Three committed spends and 12 rejected controls, including a mixed two-group spend |
 | [Recipe and ProtocolBundle](research/admission/README.md) | Both modes restore the exact 636-byte native and 947-byte mixed transactions |
-| [Compiler checks](docs/compiler.json) | Zero strict issues, 43 runtime records and one trusted-external record at the public compiler pin |
+| [Compiler checks](docs/compiler.json) | Zero strict issues, 45 runtime records and one trusted-external record at the public compiler pin |
 
 All 17 paired rejections have different numeric exits. Group execution
 and witness content are the comparison criteria. The current Lock uses
 a pinned [Rust adapter](adapter/src/main.rs) to format two C strings and
 run the selected child. It adds one VM per selected child. Accepted cases
-cost 11.22% more cycles in aggregate. Including the adapter, the two
-programs use 26,600 bytes versus the port's 91,000 bytes.
+cost 11.14% more cycles in aggregate. Including the adapter, the two
+programs use 26,520 bytes versus the port's 91,000 bytes.
 
 ## Run
 
@@ -52,7 +52,11 @@ archived checks. All generated binaries stay in ignored build directories.
 rustup toolchain install 1.97.1 --profile minimal --component rustfmt,clippy --target riscv64imac-unknown-none-elf
 rustup toolchain install 1.76.0 --profile minimal
 ./scripts/check.sh
+# Both generated wallets, using Node.js 22.18.0
+./research/admission/replay.sh
 ```
+
+The [earlier deployment](research/current/) uses a separate checkout with its original compiler and signed transactions.
 
 See [verification and limitations](docs/VERIFICATION.md), the
 [feedback register](CELLSCRIPT_FEEDBACK.md) and [attribution](NOTICE.md).

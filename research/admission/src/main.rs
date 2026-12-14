@@ -76,6 +76,7 @@ fn main() {
     let [elf, metadata, record, map] = independent.bundle();
     assert_eq!(module.artifact(), elf);
     assert_eq!(fs::read("target/artifacts/combine.elf").unwrap(), elf);
+    fs::write(work.join("combine.elf"), elf).unwrap();
     let (chain, genesis) = module.deployment_network();
     assert_eq!(*network, json!({"chain_id":chain,"genesis_hash":genesis}));
     let strict = cellscript::proof_plan::soundness::check_metadata(module.metadata(), true);

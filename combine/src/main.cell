@@ -4,14 +4,14 @@
 module combine::policy;
 
 // Outside every possible Molecule u32 length.
-private const INVALID: u64 = 4294967296;
+const INVALID: u64 = 4294967296;
 
-private fn read32(offset: u64) -> u64 {
+fn read32(offset: u64) -> u64 {
     return witness::u32_le(source::group_input(0), offset);
 }
 
 // Canonical Molecule DynVec. The final offset is implicit.
-private fn count(start: u64, limit: u64) -> u64 {
+fn count(start: u64, limit: u64) -> u64 {
     if !(start + 4 <= limit) { return INVALID; }
     if !(read32(start) == limit - start) { return INVALID; }
     if limit == start + 4 { return 0; }
@@ -20,18 +20,18 @@ private fn count(start: u64, limit: u64) -> u64 {
     return first / 4 - 1;
 }
 
-private fn item(start: u64, index: u64) -> u64 {
+fn item(start: u64, index: u64) -> u64 {
     return start + read32(start + 4 + index * 4);
 }
 
-private fn boundary(start: u64, limit: u64, index: u64, length: u64) -> u64 {
+fn boundary(start: u64, limit: u64, index: u64, length: u64) -> u64 {
     if index + 1 == length { return limit; }
     return item(start, index + 1);
 }
 
 // Upstream verifies the whole committed configuration, including unused
 // branches. Hash types and child references are interpreted on selection.
-private fn children(start: u64, limit: u64) -> u64 {
+fn children(start: u64, limit: u64) -> u64 {
     let length = count(start, limit);
     if length == INVALID { return INVALID; }
     for i in 0..length {
@@ -46,7 +46,7 @@ private fn children(start: u64, limit: u64) -> u64 {
     return length;
 }
 
-private fn byte_vectors(start: u64, limit: u64) -> u64 {
+fn byte_vectors(start: u64, limit: u64) -> u64 {
     let length = count(start, limit);
     if length == INVALID { return INVALID; }
     for i in 0..length {
@@ -58,7 +58,7 @@ private fn byte_vectors(start: u64, limit: u64) -> u64 {
     return length;
 }
 
-private fn dependency(code: Hash, kind: u64) -> u64 {
+fn dependency(code: Hash, kind: u64) -> u64 {
     let deps = ckb::cell_count(source::cell_dep(0));
     if !(kind <= 2) { return INVALID; }
     for i in 0..deps {
@@ -74,7 +74,7 @@ private fn dependency(code: Hash, kind: u64) -> u64 {
 
 // The shim only formats the two child strings and performs SPAWN/WAIT.
 // Its inputs are dependency index, argument range and raw witness range.
-private fn run(adapter: u64, child: u64, inner: u64) -> u64 {
+fn run(adapter: u64, child: u64, inner: u64) -> u64 {
     let w = source::group_input(0);
     let code = Hash::from_bytes(witness::bytes32(w, child + 16));
     let dep = dependency(code, witness::byte(w, child + 48));
@@ -90,7 +90,7 @@ private fn run(adapter: u64, child: u64, inner: u64) -> u64 {
     return 0;
 }
 
-public lock unlock() {
+pub lock unlock() {
     let w = source::group_input(0);
     let size = witness::size(w);
     require size >= 38 && read32(0) == size;

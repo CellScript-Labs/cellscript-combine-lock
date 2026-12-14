@@ -18,13 +18,13 @@ assert.equal(ledger.signed_sha256, '0x' + sha('docs/signed.json'))
 assert.equal(ledger.elf_sha256, '0x' + primary.elf_sha256)
 assert.deepEqual(ledger.effects, primary.effects)
 assert.deepEqual(ordinary.runtime.proof_plan, independent.runtime.proof_plan)
-assert.equal(independent.metadata_schema_version, 80)
+assert.equal(independent.metadata_schema_version, 81)
 const plan = independent.runtime.proof_plan
 assert.equal(ledger.proof_records, plan.length)
 assert.equal(plan.filter(p => p.status === 'trusted-external').length, 1)
 assert.equal(plan.filter(p => p.status === 'ckb-runtime').length, 45)
-assert.equal(primary.proof_records, 44)
-assert.ok(primary.covered_runtime_features.includes('spawn-wait-checked:CellDep#0'))
+assert.equal(primary.proof_records, 46)
+assert.ok(primary.covered_runtime_features.includes('spawn-wait-checked:CellDep#$adapter'))
 for (const feature of [
   'source-cell-dep:CellDep#$adapter',
   'source-cell-dep:CellDep#$for_index',

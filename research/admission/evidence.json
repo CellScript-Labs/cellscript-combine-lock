@@ -1,6 +1,6 @@
 {
-  "compiler": "c4a998a866828cec0de1178e6cda8c3317b345a0",
-  "deployment": "0xff231801013859e89813ae85f2eb8d7339a2500727081c7b97e0f84eca453564",
+  "compiler": "e98a6b3c80d199c7f690f345ae59c722c020971e",
+  "deployment": "0xce22dc6d117be30a7a77a17c4c9519ceb733096717f522c42871e75f1295b662",
   "effects": {
     "context_reads": [
       {
@@ -40,8 +40,8 @@
       "wait"
     ]
   },
-  "elf_bytes": 17232,
-  "elf_sha256": "0xec7879df1068b9439fa0bb2d67ec6d03013a918a86ccbcd504f9ea4302f26790",
+  "elf_bytes": 17152,
+  "elf_sha256": "0x104fcce4282333f978a56dfcbcdb9b915a89a003818ab29f5fbda2f398f04464",
   "network": {
     "chain_id": "ckb_integration_test",
     "genesis_hash": "0xb1308c5915db1ae2ed1511f83daf95224bbdef11e226d7054b5720b9efee90d5"
@@ -73,10 +73,10 @@
     "witness_abi": "ckb-molecule-witness-args-input-type-v2+cellscript-entry-witness-v1"
   },
   "proof_records": 46,
-  "public_compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "public_compiler": "e98a6b3c80d199c7f690f345ae59c722c020971e",
   "sdk": "1fbf3d4c9b35ef90bdb9e6621a8d26edde6325ce",
-  "signed_sha256": "0x192fb9f5f3b32a4499efbd3f86cc1e3ebe6faa797158a23d3eb68fe897490699",
-  "source_sha256": "0x59544590428ef20ba1e3ce52fccc6fc7d9792af3499c6bdedb0f5518f157efb4",
+  "signed_sha256": "0x667f418ff09ee4705d74dca35c64f488cc5bd1ffe9f82ebdf6f026f2b8650a3d",
+  "source_sha256": "0xf0381d23e59e6087164419573fd6497ba45dca21e43164b61c4dba23aa2ede40",
   "steps": [
     {
       "architect": {
@@ -105,9 +105,9 @@
           "port"
         ]
       },
-      "signed_sha256": "0xf36bd555ceff550490b5dc696ca8c8f0ba356a7f6fc9af44c911103d7f6ce491",
+      "signed_sha256": "0x3b616e4914da03d3d75395c8a9ed7a1e6a4ffb86540c9bff9f95bfb37d6a73ad",
       "transaction": "port",
-      "tx_hash": "0xc70b8c90c265250e8aaf98891aebaa27774c719c002b0daf7b26d32d9974275d",
+      "tx_hash": "0x6dc26c70612635de12adfc46a9643aab459aa4a63015028b48abde1e7e7b4365",
       "witness_bytes": [
         222
       ]
@@ -131,9 +131,9 @@
             }
           ],
           "output_indexes": [],
-          "script_hash": "0x1cc859ecdf0bca0ff3db32b65d48a971c86fb5e7c00c9a48744ec4b5180a79e7",
+          "script_hash": "0x170b53ad2876875f58d02816b3520704620063468c6de9ecefe41c2c10c75a9d",
           "script_role": "lock",
-          "transaction_bytes_hash": "0xa60732c538a118a89bb244ca40305764726ec1061502070d946339bfc474e2e1"
+          "transaction_bytes_hash": "0x32d7dd8570c17404c7d68c86aa5969bfa06166217f59c2c08ffe128eb3f0cb23"
         }
       },
       "bytes": 636,
@@ -161,9 +161,9 @@
             }
           ],
           "output_indexes": [],
-          "script_hash": "0x1cc859ecdf0bca0ff3db32b65d48a971c86fb5e7c00c9a48744ec4b5180a79e7",
+          "script_hash": "0x170b53ad2876875f58d02816b3520704620063468c6de9ecefe41c2c10c75a9d",
           "script_role": "lock",
-          "transaction_bytes_hash": "0xa60732c538a118a89bb244ca40305764726ec1061502070d946339bfc474e2e1"
+          "transaction_bytes_hash": "0x32d7dd8570c17404c7d68c86aa5969bfa06166217f59c2c08ffe128eb3f0cb23"
         }
       },
       "has_external_lock": false,
@@ -179,8 +179,8 @@
               "location": "input",
               "port": "funding",
               "script": {
-                "args": "0xf9268d7674e9ccf8055dfe7a3ad80b8a51e69528a2483651df04685066ac97c4",
-                "code_hash": "0x8c64bb3038774e569d4baf3ba15df7c86efa0214feb34a6a59d49491cd45c6e0",
+                "args": "0x7a1db9b8c026c95c021cadf3e0885d413b5ee38941b239d044ce83d40af62e8b",
+                "code_hash": "0x541db8ae8a63e636798f580a4d4bd3621503c3856d934188ec82303c93b85f5f",
                 "hash_type": "data2"
               },
               "script_role": "lock"
@@ -197,9 +197,9 @@
           "native"
         ]
       },
-      "signed_sha256": "0x78a6247603acd9ba217670a0e169e8e686d0024a1c3f2925f38bb9a3abbf9730",
+      "signed_sha256": "0xda4bc2df8bec2c8ab491f0b0895bf83c8090346182b736554e3159ea5b2316a0",
       "transaction": "native",
-      "tx_hash": "0xeb1aa9355654acdaeba16b72ccc06a44fc6a753263066569009a77c3a6a4ad6e",
+      "tx_hash": "0x16c2a7838b64d7faa4d6195deda59fd48b91468a21ae27e15238bebd5006d3df",
       "witness_bytes": [
         222
       ]
@@ -223,9 +223,9 @@
             }
           ],
           "output_indexes": [],
-          "script_hash": "0x1cc859ecdf0bca0ff3db32b65d48a971c86fb5e7c00c9a48744ec4b5180a79e7",
+          "script_hash": "0x170b53ad2876875f58d02816b3520704620063468c6de9ecefe41c2c10c75a9d",
           "script_role": "lock",
-          "transaction_bytes_hash": "0xb63c37281d6d306625f1e708217572d6f98ab2b8e7e41fe711076482a19918a7"
+          "transaction_bytes_hash": "0x5571b2ea4dc5232897cb3bea1be2497d12564151233cdf3f92d17ebe4f88dffa"
         }
       },
       "bytes": 947,
@@ -253,9 +253,9 @@
             }
           ],
           "output_indexes": [],
-          "script_hash": "0x1cc859ecdf0bca0ff3db32b65d48a971c86fb5e7c00c9a48744ec4b5180a79e7",
+          "script_hash": "0x170b53ad2876875f58d02816b3520704620063468c6de9ecefe41c2c10c75a9d",
           "script_role": "lock",
-          "transaction_bytes_hash": "0xb63c37281d6d306625f1e708217572d6f98ab2b8e7e41fe711076482a19918a7"
+          "transaction_bytes_hash": "0x5571b2ea4dc5232897cb3bea1be2497d12564151233cdf3f92d17ebe4f88dffa"
         }
       },
       "has_external_lock": true,
@@ -271,8 +271,8 @@
               "location": "input",
               "port": "funding",
               "script": {
-                "args": "0xf9268d7674e9ccf8055dfe7a3ad80b8a51e69528a2483651df04685066ac97c4",
-                "code_hash": "0x8c64bb3038774e569d4baf3ba15df7c86efa0214feb34a6a59d49491cd45c6e0",
+                "args": "0x7a1db9b8c026c95c021cadf3e0885d413b5ee38941b239d044ce83d40af62e8b",
+                "code_hash": "0x541db8ae8a63e636798f580a4d4bd3621503c3856d934188ec82303c93b85f5f",
                 "hash_type": "data2"
               },
               "script_role": "lock"
@@ -290,9 +290,9 @@
           "mixed"
         ]
       },
-      "signed_sha256": "0xdceda0abaa05717ee0f9910ba22f7c89d66f2d7636430c85e873930b89674119",
+      "signed_sha256": "0x421f6f8542acf224a51e038867f7d233741e22616457540f209b5050cc5aea4c",
       "transaction": "mixed",
-      "tx_hash": "0x64335a0d6a0d371779abf67442f12de3009cd36fc06ac420925f35ad16318028",
+      "tx_hash": "0x333b46ef73b5c0311ed3ec5bbad2af2288e0900efe0c31ecddfb35690a20d6e9",
       "witness_bytes": [
         222,
         222

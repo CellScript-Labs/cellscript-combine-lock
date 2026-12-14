@@ -26,9 +26,9 @@ no wallet credentials.
 
 | Height | Inputs | Lock groups | Packed bytes | Group cycles | Total |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 166 | 5 | Rust port | 599 | 3,429,673 | 3,429,673 |
-| 169 | 6 | CellScript | 636 | 3,476,712 | 3,476,712 |
-| 172 | 7 and 8 | Rust port, CellScript | 947 | 3,421,603 and 3,472,172 | 6,893,775 |
+| 166 | 5 | Rust port | 599 | 3,391,339 | 3,391,339 |
+| 169 | 6 | CellScript | 636 | 3,474,612 | 3,474,612 |
+| 172 | 7 and 8 | Rust port, CellScript | 947 | 3,435,709 and 3,486,035 | 6,921,744 |
 
 Each group contains one input and one 222-byte WitnessArgs. Its Lock
 field holds a canonical CombineLockWitness with the selected route,

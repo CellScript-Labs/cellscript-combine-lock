@@ -8,7 +8,7 @@
     "typed_semantics": "verified",
     "version": "0.33.0-alpha.2"
   },
-  "compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "compiler": "e98a6b3c80d199c7f690f345ae59c722c020971e",
   "covered_runtime_features": [
     "ckb-blake2b",
     "ckb-exact-span-hash",
@@ -35,9 +35,10 @@
     "ckb-source-view",
     "source-cell-dep:CellDep#0",
     "cell-source-count:SourceView#0",
-    "cell-type-presence:SourceView#0",
-    "cell-data-hash-field:SourceView#0",
-    "cell-type-hash-read:SourceView#0",
+    "source-cell-dep:CellDep#$for_index",
+    "cell-type-presence:SourceView#$for_index",
+    "cell-data-hash-field:SourceView#$for_index",
+    "cell-type-hash-read:SourceView#$for_index",
     "ckb-declarative-since",
     "ckb-source-cell-fields",
     "ckb-source-view",
@@ -50,9 +51,10 @@
     "witness-u8-exact:Witness#0",
     "source-cell-dep:CellDep#0",
     "cell-source-count:SourceView#0",
-    "cell-data-hash-require:SourceView#0",
-    "spawn-child-exit-checked:Process#0",
-    "spawn-wait-checked:CellDep#0",
+    "source-cell-dep:CellDep#$adapter",
+    "cell-data-hash-require:SourceView#$adapter",
+    "spawn-child-exit-checked:Process#n/a",
+    "spawn-wait-checked:CellDep#$adapter",
     "spawn-target-and-checked-child-exit"
   ],
   "effects": {
@@ -94,10 +96,10 @@
       "wait"
     ]
   },
-  "elf_bytes": 17232,
-  "elf_sha256": "ec7879df1068b9439fa0bb2d67ec6d03013a918a86ccbcd504f9ea4302f26790",
-  "proof_plan_sha256": "0e47fc65d9e098541abc1332bf89330570f8992846661a38d77376a34906b89f",
-  "proof_records": 44,
+  "elf_bytes": 17152,
+  "elf_sha256": "104fcce4282333f978a56dfcbcdb9b915a89a003818ab29f5fbda2f398f04464",
+  "proof_plan_sha256": "68c9e3cc13f910ca00530c6c9bbb4ae786e8b6d82312c1b11518a68ee64a6d47",
+  "proof_records": 46,
   "reference": {
     "adapter": {
       "bytes": 9368,
@@ -141,7 +143,7 @@
     }
   },
   "semantic_equivalence_claimed": false,
-  "source_sha256": "59544590428ef20ba1e3ce52fccc6fc7d9792af3499c6bdedb0f5518f157efb4",
+  "source_sha256": "f0381d23e59e6087164419573fd6497ba45dca21e43164b61c4dba23aa2ede40",
   "strict_issues": 0,
   "trusted_verifier": {
     "adapter": "hex4-v1",

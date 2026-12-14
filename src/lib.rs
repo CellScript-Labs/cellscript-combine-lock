@@ -42,7 +42,12 @@ pub fn compile(src: &str, dir: &Utf8Path, diagnostics: CompilerDiagnostics) -> V
     let strict = cellscript::proof_plan::soundness::check_metadata(&program.metadata, true);
     assert_eq!(strict.issue_count, 0, "{:?}", strict.issues);
     let plan = &program.metadata.runtime.proof_plan;
-    assert_eq!(plan.len(), 44);
+    assert_eq!(plan.len(), 46);
+    for feature in
+        ["source-cell-dep:CellDep#$for_index", "source-cell-dep:CellDep#$adapter", "spawn-wait-checked:CellDep#$adapter"]
+    {
+        assert!(plan.iter().any(|p| p.feature == feature), "missing {feature}");
+    }
     assert_eq!(plan.iter().filter(|p| p.status == "trusted-external").count(), 1);
     for p in plan {
         assert_eq!(p.codegen_coverage_status, "covered");

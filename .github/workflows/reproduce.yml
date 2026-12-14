@@ -14,14 +14,18 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.18.0"
       - run: rustup toolchain install 1.97.1 --profile minimal --component rustfmt,clippy --target riscv64imac-unknown-none-elf
       - run: rustup toolchain install 1.76.0 --profile minimal
       - run: ./scripts/check.sh
+      - run: ./research/admission/replay.sh
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo clippy --locked --manifest-path adapter/Cargo.toml --release --target riscv64imac-unknown-none-elf -- -D warnings
       - run: cargo clippy --locked --manifest-path node/Cargo.toml --all-targets -- -D warnings
 
-  current-admission:
+  archived-admission:
     runs-on: ubuntu-24.04
     timeout-minutes: 85
     env:

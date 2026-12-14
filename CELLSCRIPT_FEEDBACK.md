@@ -4,11 +4,11 @@
 
 All 1 selected entries retained their ELF and EffectFacts digests. Rebuild the package interface, typed evidence and scheduling sidecars together. See the [pinned comparison and reproduction](research/authoring-v16/README.md). The scheduler now requires instance binding. Preserve the historical compiler pin when replaying earlier evidence.
 
-Baseline [1f465296](compiler.rev) and research [c4a998a8](research/admission/compiler.rev)
-share the same 17,232-byte native ELF. Reproduce the VM and signed cases
-with `./scripts/check.sh`. The two assurance profiles have a
-[separate replay](research/admission/README.md). All findings refer
-to these exact versions.
+The [default pin](compiler.rev) and [admission pin](research/admission/compiler.rev)
+both select `e98a6b3c8`. Run `./scripts/check.sh` for the historical and
+current VM checks and `./research/admission/replay.sh` for generated SDKs.
+The signed deployment uses a new 17,152-byte executable. The comparison
+above isolates the annotation change on its own archived build.
 
 ## CL-01 · P1 · Dynamic child selection and argv layout
 
@@ -22,8 +22,8 @@ child do not fit that interface. The current implementation pins a
 
 Compare `single` and `repeated` in [the VM rows](docs/results.json).
 The direct port uses two VMs and 234,623 cycles for one child. The
-native implementation uses three and 282,596 cycles. Three child calls
-raise the count from four to seven VMs and cycles from 556,384 to 777,263.
+native implementation uses three and 282,353 cycles. Three child calls
+raise the count from four to seven VMs and cycles from 556,384 to 776,574.
 The adapter caps each raw argument at 65,536 bytes and adds one 37-byte
 dependency to the single-group signed transaction. Its extra process
 also matters for deep nesting.
@@ -39,16 +39,12 @@ missing and modified adapters to reject before dispatch.
 ## CL-02 · P1 · Dynamic dependency provenance
 
 Run `permuted-dependencies` and inspect the public [proof inventory](docs/compiler.json).
-The adapter can occur after multiple dependencies, yet schema 79 records
-`spawn-wait-checked:CellDep#0`. This is wrong as a precise dependency
-label. The executable still selects and checks the right hash. In
-schema 80 the [SDK replay](research/admission/check.mjs) requires
-`spawn-wait-checked:CellDep#$adapter` and the two source records
+The adapter can occur after multiple dependencies. Schema 79 recorded
+`spawn-wait-checked:CellDep#0`. The schema 81 [SDK replay](research/admission/check.mjs)
+requires `spawn-wait-checked:CellDep#$adapter` alongside
 `source-cell-dep:CellDep#$for_index` and `source-cell-dep:CellDep#$adapter`.
-The plan grows from 44 to 46 records while ELF bytes and EffectFacts
-stay fixed. Keep both pins for regression coverage, including #85
-effect inference. The evidence confirms the newer metadata behavior
-for this case.
+All 46 proof records have codegen coverage, including one external trust
+boundary. The regression check also compares EffectFacts in both modes.
 
 ## CL-03 · P1 · Child and business failure identities
 
@@ -84,7 +80,7 @@ range cleared by the child, as contemplated by
 
 ## CL-05 · P2 · Stack and view costs
 
-The current native parent reaches 7,280 stack bytes versus 2,912 in
+The current native parent reaches 5,152 stack bytes versus 2,912 in
 the ABI port. Its parent touched bytes are much smaller. The maximum
 sum across VM generations goes up for repeated children. See
 [the measurement definitions](docs/VERIFICATION.md). Investigate
@@ -96,7 +92,7 @@ do not establish a compiler-version regression.
 
 ## CL-06 · P3 · CLI and dependency diagnostics
 
-At the public pin, a private helper containing `require` produces a
+At the historical pin `1f465296`, a private helper containing `require` produces a
 verifier-boundary diagnostic. With several such sites the example CLI
 driver used here printed an aggregate diagnostic count. The library
 error's related records exposed the precise source positions and the
@@ -117,7 +113,7 @@ atomics and the host fixture dependency on an old wasm-bindgen are
 [upstream build and runtime differences](research/abi/README.md). They
 are tracked separately from compiler behavior.
 
-## 0.40 deployment identity · high migration impact
+## Earlier 0.40 deployment identity · high migration impact
 
 Run [the signed replay](research/current/) on `b52e7e278` and compare with `c4a998a8`. The original signed archive binds a different executable. Keeping that check requires deploying the changed code and signing again. The ELF length stays at 17,232 bytes while its digest changes. The replay copies the verified executable to the relative path referenced by the bundle. Previously the isolated run could fail with a missing `combine.elf` file. Both generated SDKs reconstruct the native spend and the mixed spend with their nested Lock witnesses intact. The port-only spend falls outside native admission. The child verifier remains a trusted dependency. Retain the original code references for existing Cells and compare hashes during deployment review.
 

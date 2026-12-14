@@ -6,7 +6,7 @@ resolver_model = "single-package-coordinate-v1"
 edition = "2027"
 name = "combine-lock"
 version = "0.1.0"
-source_hash = "15dbeea37b1a718f3834850000f7ae2c266473a4022c52f8eb418466966495a2"
+source_hash = "a2224420d4b1dd1d70373a48ec55382f154724d9243abe1b1081f60c50f2666d"
 compiler_requirement = "=0.33.0-alpha.2"
 resolver_compiler_version = "0.33.0-alpha.2"
 
