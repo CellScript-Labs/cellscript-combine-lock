@@ -1,0 +1,25 @@
+[package]
+cellscript_version = "=0.33.0-alpha.2"
+name = "wrapper"
+version = "0.1.0"
+edition = "2027"
+entry = "src/main.cell"
+
+[dependencies]
+ranges = { path = "../ranges" }
+
+[build]
+target = "riscv64-elf"
+target_profile = "ckb"
+[[deploy.ckb.trusted_external_verifiers]]
+schema = "cellscript-trusted-external-verifier-v1"
+name = "wrapped-exec"
+scope = "lock:unlock"
+operation = "exec"
+adapter = "u8-args-v1"
+code_hash = "64f6bc55d73c58f9e6527a2a730999c94b40d606a751fdd92d0c93bec9c397b6"
+hash_type = "data"
+source_identity = "Cryptape ckb-combine-lock-poc 446fc2a3dc1d476b35fa47e44eae9ed92c0d6179 lock-wrapper"
+applicability = "Only dynamic wrapped execution from the calling group"
+trust_basis = "Rebuild the unmodified lock-wrapper using scripts/build.sh"
+guarantees = ["Resolve configuration by registry ID and wrapped hash", "Forward the original witness cursor, arguments and optional configuration to the selected child"]

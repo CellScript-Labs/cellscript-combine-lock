@@ -1,0 +1,137 @@
+// SPDX-License-Identifier: MIT
+module combine::wrapper;
+
+error WrapperError {
+    Malformed = -1,
+    Conflict = 110,
+    InvalidScriptHash = 111,
+    InvalidDataLength = 112,
+    Changed = 113,
+    BrokenChain = 114,
+    ForeignType = 115,
+    MissingRange = 116,
+    Unrelated = 118,
+}
+
+use ranges::{check, prefix, Status};
+
+fn matches(registry: Hash) -> bool {
+    let first = source::group_input(0);
+    let bytes = registry.0;
+    for i in 0..32 {
+        if ckb::cell_lock_u8(first, prefix() + i) != bytes[i] as u64 { return false; }
+    }
+    return true;
+}
+
+// A configuration dependency must name the registry and the same wrapper
+// implementation. Ignore unrelated dependencies in the order they occur.
+fn same_wrapper(index: u64) -> bool {
+    let owner = source::group_input(0);
+    let dep = source::cell_dep(index);
+    for k in 16..49 {
+        if ckb::cell_lock_u8(owner, k) != ckb::cell_lock_u8(dep, k) { return false; }
+    }
+    require ckb::cell_lock_size(dep) >= prefix() + 32 else WrapperError::Malformed;
+    for k in 0..32 {
+        if ckb::cell_lock_u8(owner, prefix() + k) != ckb::cell_lock_u8(dep, prefix() + k) { return false; }
+    }
+    return true;
+}
+
+enum Direction { Lower, Same, Higher, }
+
+fn compare_bound(index: u64, upper: bool) -> Direction {
+    let start = prefix() + encoded_size::<Hash>();
+    let dep = source::cell_dep(index);
+    for k in 0..32 {
+        let a = if upper { ckb::cell_data_u8(dep, k) } else { ckb::cell_lock_u8(dep, start + k) };
+        let b = ckb::cell_lock_u8(source::group_input(0), start + k);
+        if a < b { return Direction::Lower; }
+        if a > b { return Direction::Higher; }
+    }
+    return Direction::Same;
+}
+
+struct WrappedHeader has fixed, serializable {
+    size: u32,
+    script: u32,
+    witness: u32,
+}
+
+// Check the exact committed Script span for a canonical wrapper witness.
+// If the lazy reader would have to interpret a different envelope, leave
+// its failure and its position in the order to the immutable dependency.
+fn hash_matches() -> bool {
+    let w = source::group_input_view(0);
+    let header = encoded_size::<WrappedHeader>();
+    let n = witness::size(w);
+    if n < 20 + header || witness::u32_le(w, 4) != 16 { return true; }
+    let end = witness::u32_le(w, 8);
+    if end > n || end < 20 + header || witness::u32_le(w, 16) != end - 20 { return true; }
+    if witness::view_at::<WrappedHeader>(w, 20).size as u64 != end - 20
+        || witness::view_at::<WrappedHeader>(w, 20).script as u64 != header { return true; }
+    let stop = witness::view_at::<WrappedHeader>(w, 20).witness as u64;
+    if stop <= header || stop > end - 20 { return true; }
+    let digest = witness::blake2b_span(w, 20 + header, stop - header).0;
+    for i in 0..32 {
+        if ckb::cell_lock_u8(w, prefix() + 32 + i) != digest[i] as u64 { return false; }
+    }
+    return true;
+}
+
+fn range_proof() -> bool {
+    let deps = ckb::cell_count(source::cell_dep(0));
+    for j in 0..deps {
+        let dep = source::cell_dep(j);
+        if ckb::cell_has_type(dep) && matches(ckb::cell_type_hash(dep)) && same_wrapper(j) {
+            require ckb::cell_data_size(dep) >= 32 else WrapperError::InvalidDataLength;
+            require ckb::cell_lock_size(dep) >= prefix() + 64 else WrapperError::Malformed;
+            let low = compare_bound(j, false);
+            if low == Direction::Same { return true; }
+            if low == Direction::Lower && compare_bound(j, true) == Direction::Higher {
+                require hash_matches() else WrapperError::InvalidScriptHash;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+fn route() -> Status {
+    let inputs = ckb::cell_count(source::input(0));
+    for i in 0..inputs {
+        let item = source::input_view(i);
+        if ckb::cell_has_type(item) {
+            let registry = ckb::cell_type_hash(item);
+            if matches(registry) { return check(registry, true); }
+        }
+    }
+    require range_proof() else WrapperError::MissingRange;
+    return Status::Execute;
+}
+
+pub lock unlock() {
+    require ckb::cell_lock_size(source::group_input(0)) >= prefix() + 2 * encoded_size::<Hash>()
+        else WrapperError::Malformed;
+    let result = route();
+    require result != Status::Malformed else WrapperError::Malformed;
+    require result != Status::Conflict else WrapperError::Conflict;
+    require result != Status::Forbidden else WrapperError::ForeignType;
+    require result != Status::Broken else WrapperError::BrokenChain;
+    require result != Status::Changed else WrapperError::Changed;
+    require result != Status::Unrelated else WrapperError::Unrelated;
+    if result == Status::Bypass { return true; }
+    require result == Status::Execute;
+    // The upstream wrapper receives the unmodified group. It rechecks the
+    // route and builds the variable-length argv for the selected child.
+    let verifier = Hash::from_bytes(b"\x64\xf6\xbc\x55\xd7\x3c\x58\xf9\xe6\x52\x7a\x2a\x73\x09\x99\xc9\x4b\x40\xd6\x06\xa7\x51\xfd\xd9\x2d\x0c\x93\xbe\xc9\xc3\x97\xb6");
+    let deps = ckb::cell_count(source::cell_dep(0));
+    for i in 0..deps {
+        if ckb::cell_data_hash_field(source::cell_dep(i)) == verifier {
+            ckb::trusted_exec_cell_dep_no_args(i, Hash::from_bytes(b"\x64\xf6\xbc\x55\xd7\x3c\x58\xf9\xe6\x52\x7a\x2a\x73\x09\x99\xc9\x4b\x40\xd6\x06\xa7\x51\xfd\xd9\x2d\x0c\x93\xbe\xc9\xc3\x97\xb6"));
+            require false;
+        }
+    }
+    false
+}

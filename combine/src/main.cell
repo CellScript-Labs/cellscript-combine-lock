@@ -3,6 +3,45 @@
 // All coordinates below refer to the first group witness.
 module combine::policy;
 
+error CombineError {
+    InvalidSlice = -1,
+    MissingChild = 1,
+    WrongFormat = 80,
+    WrongHashType = 81,
+    ChildOutside = 82,
+    RouteOutside = 83,
+    UnlockFailed = 84,
+    InnerOutside = 85,
+    ConfigMismatch = 86,
+}
+
+struct ChildHeader has fixed, serializable {
+    total: u32,
+    code: u32,
+    kind: u32,
+    args: u32,
+    code_hash: Hash,
+    hash_type: u8,
+    length: u32,
+}
+
+struct Envelope has fixed, serializable {
+    total: u32,
+    seal: u32,
+    input_field: u32,
+    output_field: u32,
+    seal_size: u32,
+    body_size: u32,
+    route_pos: u32,
+    items_pos: u32,
+    config_pos: u32,
+    route_lo: u8,
+    route_hi: u8,
+}
+
+const CHILD: u64 = encoded_size::<ChildHeader>();
+const ITEMS: u64 = encoded_size::<Envelope>();
+
 // Outside every possible Molecule u32 length.
 const INVALID: u64 = 4294967296;
 
@@ -15,6 +54,7 @@ fn count(start: u64, limit: u64) -> u64 {
     if !(start + 4 <= limit) { return INVALID; }
     if !(read32(start) == limit - start) { return INVALID; }
     if limit == start + 4 { return 0; }
+    if limit < start + 8 { return INVALID; }
     let first = read32(start + 4);
     if !(first >= 8 && first % 4 == 0 && first <= limit - start) { return INVALID; }
     return first / 4 - 1;
@@ -37,11 +77,11 @@ fn children(start: u64, limit: u64) -> u64 {
     for i in 0..length {
         let p = item(start, i);
         let end = boundary(start, limit, i, length);
-        if !(p + 53 <= end && end <= limit) { return INVALID; }
+        if !(p + CHILD <= end && end <= limit) { return INVALID; }
         if !(read32(p) == end - p) { return INVALID; }
         if !(read32(p + 4) == 16 && read32(p + 8) == 48) { return INVALID; }
         if !(read32(p + 12) == 49) { return INVALID; }
-        if !(read32(p + 49) == end - p - 53) { return INVALID; }
+        if !(read32(p + 49) == end - p - CHILD) { return INVALID; }
     }
     return length;
 }
@@ -77,57 +117,65 @@ fn dependency(code: Hash, kind: u64) -> u64 {
 fn run(adapter: u64, child: u64, inner: u64) -> u64 {
     let w = source::group_input(0);
     let code = Hash::from_bytes(witness::bytes32(w, child + 16));
-    let dep = dependency(code, witness::byte(w, child + 48));
-    if !(dep < ckb::cell_count(source::cell_dep(0))) { return INVALID; }
-    let widths: Vec<u64> = [dep, child + 53, read32(child + 49), inner + 4, read32(inner)];
+    let kind = witness::view_at::<ChildHeader>(source::group_input_view(0), child).hash_type as u64;
+    require kind <= 2 else CombineError::WrongHashType;
+    let dep = dependency(code, kind);
+    require dep < ckb::cell_count(source::cell_dep(0)) else CombineError::MissingChild;
+    let widths: Vec<u64> = [dep, child + CHILD, read32(child + 49), inner + 4, read32(inner)];
     let mut payload: Vec<u8> = Vec::new();
     for i in 0..5 {
         for j in 0..4 {
             payload.push(((widths[i] >> (24 - 8 * j)) & 255) as u8);
         }
     }
-    ckb::trusted_spawn_wait_cell_dep_hex4(adapter, Hash::from_bytes(b"\x8f\x0d\x42\x04\xcb\xdc\xd2\x15\x27\xca\x59\xcc\x89\x41\x2c\x08\x39\x4e\x05\xe2\x5f\x78\x20\x56\x47\xcd\xed\x98\x93\xe2\xd8\xfc"), payload, 4, 4, 4, 8);
+    require ckb::trusted_spawn_wait_cell_dep_hex4(adapter, Hash::from_bytes(b"\x8f\x0d\x42\x04\xcb\xdc\xd2\x15\x27\xca\x59\xcc\x89\x41\x2c\x08\x39\x4e\x05\xe2\x5f\x78\x20\x56\x47\xcd\xed\x98\x93\xe2\xd8\xfc"), payload, 4, 4, 4, 8)
+        else CombineError::UnlockFailed;
     return 0;
 }
 
 pub lock unlock() {
     let w = source::group_input(0);
     let size = witness::size(w);
-    require size >= 38 && read32(0) == size;
-    require read32(4) == 16;
+    require size >= ITEMS && read32(0) == size else CombineError::InvalidSlice;
+    require read32(4) == 16 else CombineError::InvalidSlice;
     let end = read32(8);
-    require end >= 38 && end <= read32(12) && read32(12) <= size;
-    require read32(16) == end - 20;
-    require read32(20) == end - 20 && read32(24) == 16 && read32(28) == 18;
+    require end >= ITEMS && end <= read32(12) && read32(12) <= size else CombineError::InvalidSlice;
+    require read32(16) == end - 20 else CombineError::InvalidSlice;
+    require read32(20) == end - 20 && read32(24) == 16 && read32(28) == 18 else CombineError::InvalidSlice;
     let config = 20 + read32(32);
-    require config >= 42 && config + 12 <= end;
-    require ckb::cell_lock_size(w) >= 85;
+    require config >= ITEMS && config < end else CombineError::InvalidSlice;
+    require ckb::cell_lock_size(w) >= CHILD + encoded_size::<Hash>() else CombineError::InvalidSlice;
     let digest = witness::blake2b_span(w, config, end - config).0;
     for i in 0..32 {
-        require ckb::cell_lock_u8(w, 53 + i) == digest[i] as u64;
+        require ckb::cell_lock_u8(w, CHILD + i) == digest[i] as u64 else CombineError::ConfigMismatch;
     }
-    require read32(config) == end - config && read32(config + 4) == 12;
+    require config + 12 <= end else CombineError::WrongFormat;
+    require read32(config) == end - config && read32(config + 4) == 12 else CombineError::WrongFormat;
     let array = config + 12;
     let routes = config + read32(config + 8);
-    require array + 4 <= routes && routes + 4 <= end;
+    require array + 4 <= routes && routes + 4 <= end else CombineError::WrongFormat;
     let total = children(array, routes);
-    require total != INVALID;
+    require total != INVALID else CombineError::WrongFormat;
     let choices = byte_vectors(routes, end);
-    require choices != INVALID;
+    require choices != INVALID else CombineError::WrongFormat;
     let index = witness::byte(w, 36) + witness::byte(w, 37) * 256;
-    require index < choices;
+    require index < choices else CombineError::RouteOutside;
     let route = item(routes, index);
     let required = read32(route);
-    let provided = byte_vectors(38, config);
-    require provided != INVALID;
-    require required <= provided;
+    let provided = count(ITEMS, config);
     if required > 0 {
         let adapter = dependency(Hash::from_bytes(b"\x8f\x0d\x42\x04\xcb\xdc\xd2\x15\x27\xca\x59\xcc\x89\x41\x2c\x08\x39\x4e\x05\xe2\x5f\x78\x20\x56\x47\xcd\xed\x98\x93\xe2\xd8\xfc"), 0);
         require adapter < ckb::cell_count(source::cell_dep(0));
         for i in 0..required {
             let selected = witness::byte(w, route + 4 + i);
-            require selected < total;
-            require run(adapter, item(array, selected), item(38, i)) == 0;
+            require selected < total else CombineError::ChildOutside;
+            require provided != INVALID else CombineError::InvalidSlice;
+            require i < provided else CombineError::InnerOutside;
+            let inner = item(ITEMS, i);
+            let limit = boundary(ITEMS, config, i, provided);
+            require inner + 4 <= limit && limit <= config && read32(inner) == limit - inner - 4
+                else CombineError::InvalidSlice;
+            require run(adapter, item(array, selected), inner) == 0;
         }
     }
     true

@@ -6,7 +6,21 @@ use std::fs;
 
 fn main() {
     let mut report = compile("combine", Utf8Path::new("target/artifacts"), Default::default());
-    for name in ["oracle", "port", "adapter", "example", "auth", "secp256k1_data", "always-success", "always-failure"] {
+    for entry in ["registry", "wrapper"] {
+        report[entry] = compile(entry, Utf8Path::new("target/artifacts"), Default::default());
+    }
+    for name in [
+        "global-registry",
+        "lock-wrapper",
+        "oracle",
+        "port",
+        "adapter",
+        "example",
+        "auth",
+        "secp256k1_data",
+        "always-success",
+        "always-failure",
+    ] {
         let program = fs::read(format!("target/reference/{name}")).unwrap();
         report["reference"][name] = json!({
             "bytes":program.len(), "sha256":sha(&program), "data_hash":hex::encode(ckb_hash::blake2b_256(&program))

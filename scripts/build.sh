@@ -16,11 +16,12 @@ for arm in oracle port; do
   git -C .deps/upstream archive "$(cat upstream.rev)" | tar -C "$dir" -x
   if [[ $arm == port ]]; then ./research/abi/stage.sh; fi
   args=(-p ckb-combine-lock)
-  if [[ $arm == oracle ]]; then args+=(-p child-script-always-success -p child-script-always-failure -p child-script-example); fi
+  if [[ $arm == oracle ]]; then args+=(-p child-script-always-success -p child-script-always-failure -p child-script-example -p global-registry -p lock-wrapper); fi
   RUSTFLAGS="$flags -Cpasses=lower-atomic" cargo build --locked --manifest-path "$dir/Cargo.toml" --target "$target" --release "${args[@]}"
   bin=$dir/target/$target/release
   cp "$bin/ckb-combine-lock" "target/reference/$arm"
   if [[ $arm == oracle ]]; then
+    cp "$bin"/{global-registry,lock-wrapper} target/reference/
     for child in always-success always-failure example; do
       cp "$bin/child-script-$child" "target/reference/$child"
     done

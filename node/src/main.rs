@@ -17,10 +17,10 @@ const FUND: u64 = 1001 * SHANNONS;
 const SECP: &str = "0x709f3fda12f561cfacf92273c57a98fede188a3f1a59b1f888d113f9cce08649";
 const SECP_DATA: &str = "0x9799bee251b975b82c45a02154ce28cec89c5853ecc14d12b7b8cccfc19e0af4";
 const CONTROLS: [(&str, [i64; 2]); 4] = [
-    ("wrong route", [83, 5]),
-    ("changed configuration", [86, 5]),
+    ("wrong route", [83, 83]),
+    ("changed configuration", [86, 86]),
     ("missing dependency", [1, 5]),
-    ("zero signature", [84, 1]),
+    ("zero signature", [84, 84]),
 ];
 
 fn user() -> Result<(SecretKey, Value)> {

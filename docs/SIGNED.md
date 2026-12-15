@@ -24,11 +24,11 @@ the funds under the standard secp Lock with a fee of 1 CKB. The
 [runner](../node/src/main.rs) uses a new random key in memory and needs
 no wallet credentials.
 
-| Height | Inputs | Lock groups | Packed bytes | Group cycles | Total |
-| ---: | --- | --- | ---: | ---: | ---: |
-| 166 | 5 | Rust port | 599 | 3,391,339 | 3,391,339 |
-| 169 | 6 | CellScript | 636 | 3,474,612 | 3,474,612 |
-| 172 | 7 and 8 | Rust port, CellScript | 947 | 3,435,709 and 3,486,035 | 6,921,744 |
+| Height | Inputs | Lock groups | Packed bytes | Transaction cycles |
+| ---: | --- | --- | ---: | ---: |
+| 166 | 5 | Rust port | 599 | 3,419,112 |
+| 169 | 6 | CellScript | 636 | 3,490,599 |
+| 172 | 7 and 8 | Rust port, CellScript | 947 | 6,914,422 |
 
 Each group contains one input and one 222-byte WitnessArgs. Its Lock
 field holds a canonical CombineLockWitness with the selected route,
@@ -51,10 +51,10 @@ group remains signed.
 
 | Control | Port | Native | Mixed, input 1 |
 | --- | ---: | ---: | ---: |
-| Select route 1 in a one-route configuration | 83 | 5 | 5 |
-| Sign an alternate configuration under the original Lock | 86 | 5 | 5 |
+| Select route 1 in a one-route configuration | 83 | 83 | 83 |
+| Sign an alternate configuration under the original Lock | 86 | 86 | 86 |
 | Remove child from port, or adapter from native | 1 | 5 | 5 |
-| Present a zeroed signature to the example child | 84 | 1 | 1 |
+| Present a zeroed signature to the example child | 84 | 84 | 84 |
 
 ## Replay and fresh node
 

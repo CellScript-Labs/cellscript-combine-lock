@@ -4,28 +4,38 @@
     "native": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 550,
-      "cycles": 282353,
+      "cycles": 279074,
+      "ecalls": 44,
       "exit": 0,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "instructions": 23587,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1155072,
-      "total": 282353,
+      "total": 279074,
       "vms": 3,
-      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d",
+      "witness_vector_bytes": 205
     },
     "reference": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 513,
       "cycles": 234623,
+      "ecalls": 13,
       "exit": 0,
+      "instructions": 54472,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1200128,
       "total": 234623,
       "vms": 2,
-      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d",
+      "witness_vector_bytes": 205
     }
   },
   {
@@ -33,28 +43,38 @@
     "native": {
       "args_sha256": "0ddefce89a88d1d023b7f32274ceaacdc3668d41ec6217f4c0e5105161842934",
       "bytes": 568,
-      "cycles": 776574,
+      "cycles": 770428,
+      "ecalls": 86,
       "exit": 0,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "instructions": 50317,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 3399680,
-      "total": 776574,
+      "total": 770428,
       "vms": 7,
-      "witness_sha256": "49d7ce0b102f88fe3d157f33ca57055742071d4e5b093da76d43aa7117eb315b"
+      "witness_payload_bytes": 211,
+      "witness_sha256": "49d7ce0b102f88fe3d157f33ca57055742071d4e5b093da76d43aa7117eb315b",
+      "witness_vector_bytes": 223
     },
     "reference": {
       "args_sha256": "0ddefce89a88d1d023b7f32274ceaacdc3668d41ec6217f4c0e5105161842934",
       "bytes": 531,
       "cycles": 556384,
+      "ecalls": 27,
       "exit": 0,
+      "instructions": 109351,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 2330624,
       "total": 556384,
       "vms": 4,
-      "witness_sha256": "49d7ce0b102f88fe3d157f33ca57055742071d4e5b093da76d43aa7117eb315b"
+      "witness_payload_bytes": 211,
+      "witness_sha256": "49d7ce0b102f88fe3d157f33ca57055742071d4e5b093da76d43aa7117eb315b",
+      "witness_vector_bytes": 223
     }
   },
   {
@@ -62,28 +82,38 @@
     "native": {
       "args_sha256": "fe78db1b035a747c38f0c67afe568c84ea0f1073b5f375fad0ed2539860806dd",
       "bytes": 550,
-      "cycles": 270690,
-      "exit": 1,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "cycles": 266786,
+      "ecalls": 44,
+      "exit": 84,
+      "instructions": 17094,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1155072,
       "total": null,
       "vms": 3,
-      "witness_sha256": "3c761a6e06cab7ec52463899c62d3d26130e46ab1ff973a61d89150ba6fd10b8"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "3c761a6e06cab7ec52463899c62d3d26130e46ab1ff973a61d89150ba6fd10b8",
+      "witness_vector_bytes": 205
     },
     "reference": {
       "args_sha256": "fe78db1b035a747c38f0c67afe568c84ea0f1073b5f375fad0ed2539860806dd",
       "bytes": 513,
       "cycles": 227997,
+      "ecalls": 14,
       "exit": 84,
+      "instructions": 50740,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1200128,
       "total": null,
       "vms": 2,
-      "witness_sha256": "3c761a6e06cab7ec52463899c62d3d26130e46ab1ff973a61d89150ba6fd10b8"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "3c761a6e06cab7ec52463899c62d3d26130e46ab1ff973a61d89150ba6fd10b8",
+      "witness_vector_bytes": 205
     }
   },
   {
@@ -91,28 +121,38 @@
     "native": {
       "args_sha256": "0f5b0265dc78d822846bb4eb195040d1da07b9856c825b832919a1c06136dd77",
       "bytes": 568,
-      "cycles": 764911,
-      "exit": 1,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "cycles": 758140,
+      "ecalls": 86,
+      "exit": 84,
+      "instructions": 43824,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 3399680,
       "total": null,
       "vms": 7,
-      "witness_sha256": "17b710bdfd3009d0e4dfc2fec3033ba650c7f37416f42b3c5216ed5bfd89265b"
+      "witness_payload_bytes": 211,
+      "witness_sha256": "17b710bdfd3009d0e4dfc2fec3033ba650c7f37416f42b3c5216ed5bfd89265b",
+      "witness_vector_bytes": 223
     },
     "reference": {
       "args_sha256": "0f5b0265dc78d822846bb4eb195040d1da07b9856c825b832919a1c06136dd77",
       "bytes": 531,
       "cycles": 549758,
+      "ecalls": 28,
       "exit": 84,
+      "instructions": 105619,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 2330624,
       "total": null,
       "vms": 4,
-      "witness_sha256": "17b710bdfd3009d0e4dfc2fec3033ba650c7f37416f42b3c5216ed5bfd89265b"
+      "witness_payload_bytes": 211,
+      "witness_sha256": "17b710bdfd3009d0e4dfc2fec3033ba650c7f37416f42b3c5216ed5bfd89265b",
+      "witness_vector_bytes": 223
     }
   },
   {
@@ -120,28 +160,38 @@
     "native": {
       "args_sha256": "601095bc2bb944e5e1ca21e7beff97e023d5cf3fe8d8cf256e1079aa34319979",
       "bytes": 568,
-      "cycles": 271912,
-      "exit": 1,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "cycles": 266995,
+      "ecalls": 44,
+      "exit": 84,
+      "instructions": 17196,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1155072,
       "total": null,
       "vms": 3,
-      "witness_sha256": "7fd50366b7bd559d2b87b4f04e435ed0db0c9a04f40e498ea373045cea87e8be"
+      "witness_payload_bytes": 211,
+      "witness_sha256": "7fd50366b7bd559d2b87b4f04e435ed0db0c9a04f40e498ea373045cea87e8be",
+      "witness_vector_bytes": 223
     },
     "reference": {
       "args_sha256": "601095bc2bb944e5e1ca21e7beff97e023d5cf3fe8d8cf256e1079aa34319979",
       "bytes": 531,
       "cycles": 228291,
+      "ecalls": 14,
       "exit": 84,
+      "instructions": 50880,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1200128,
       "total": null,
       "vms": 2,
-      "witness_sha256": "7fd50366b7bd559d2b87b4f04e435ed0db0c9a04f40e498ea373045cea87e8be"
+      "witness_payload_bytes": 211,
+      "witness_sha256": "7fd50366b7bd559d2b87b4f04e435ed0db0c9a04f40e498ea373045cea87e8be",
+      "witness_vector_bytes": 223
     }
   },
   {
@@ -149,28 +199,38 @@
     "native": {
       "args_sha256": "9869fbbd3b06073a931163a8530dc1134b243c77b0d4635fd775d0f910c51bdb",
       "bytes": 559,
-      "cycles": 282961,
+      "cycles": 279715,
+      "ecalls": 44,
       "exit": 0,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "instructions": 23907,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1155072,
-      "total": 282961,
+      "total": 279715,
       "vms": 3,
-      "witness_sha256": "440e35a7dcbec73b3041f08afad15ec4dc85fe602be65ce6e9e80f1f25045481"
+      "witness_payload_bytes": 202,
+      "witness_sha256": "440e35a7dcbec73b3041f08afad15ec4dc85fe602be65ce6e9e80f1f25045481",
+      "witness_vector_bytes": 214
     },
     "reference": {
       "args_sha256": "9869fbbd3b06073a931163a8530dc1134b243c77b0d4635fd775d0f910c51bdb",
       "bytes": 522,
       "cycles": 234867,
+      "ecalls": 13,
       "exit": 0,
+      "instructions": 54595,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1200128,
       "total": 234867,
       "vms": 2,
-      "witness_sha256": "440e35a7dcbec73b3041f08afad15ec4dc85fe602be65ce6e9e80f1f25045481"
+      "witness_payload_bytes": 202,
+      "witness_sha256": "440e35a7dcbec73b3041f08afad15ec4dc85fe602be65ce6e9e80f1f25045481",
+      "witness_vector_bytes": 214
     }
   },
   {
@@ -178,28 +238,38 @@
     "native": {
       "args_sha256": "1b58f373cdbf3d18ddd7fd4c1220cf46c22726457f3012a37ba556d561f558fd",
       "bytes": 559,
-      "cycles": 282961,
+      "cycles": 279715,
+      "ecalls": 44,
       "exit": 0,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "instructions": 23907,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1155072,
-      "total": 282961,
+      "total": 279715,
       "vms": 3,
-      "witness_sha256": "1b4d36b4179ba87c420125a8a67240b74b4ceccba3a1b19c84621112cf4cab6d"
+      "witness_payload_bytes": 202,
+      "witness_sha256": "1b4d36b4179ba87c420125a8a67240b74b4ceccba3a1b19c84621112cf4cab6d",
+      "witness_vector_bytes": 214
     },
     "reference": {
       "args_sha256": "1b58f373cdbf3d18ddd7fd4c1220cf46c22726457f3012a37ba556d561f558fd",
       "bytes": 522,
       "cycles": 234850,
+      "ecalls": 13,
       "exit": 0,
+      "instructions": 54584,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1200128,
       "total": 234850,
       "vms": 2,
-      "witness_sha256": "1b4d36b4179ba87c420125a8a67240b74b4ceccba3a1b19c84621112cf4cab6d"
+      "witness_payload_bytes": 202,
+      "witness_sha256": "1b4d36b4179ba87c420125a8a67240b74b4ceccba3a1b19c84621112cf4cab6d",
+      "witness_vector_bytes": 214
     }
   },
   {
@@ -207,28 +277,38 @@
     "native": {
       "args_sha256": "8252c09e5aeaba1fa108aad450337df4de1247e67d75e53837ae140e05e9ba89",
       "bytes": 541,
-      "cycles": 23873,
+      "cycles": 24551,
+      "ecalls": 9,
       "exit": 0,
-      "max_vm_stack": 2928,
-      "parent_stack": 2928,
+      "instructions": 9281,
+      "max_vm_stack": 3104,
+      "max_vm_touched": 28672,
+      "parent_stack": 3104,
       "parent_touched": 28672,
       "sum_vm_touched": 28672,
-      "total": 23873,
+      "total": 24551,
       "vms": 1,
-      "witness_sha256": "fa79f010b0bc2ff3ebd6789e298f75fd41a2f8a267b2119c6671a0ea49ea71eb"
+      "witness_payload_bytes": 184,
+      "witness_sha256": "fa79f010b0bc2ff3ebd6789e298f75fd41a2f8a267b2119c6671a0ea49ea71eb",
+      "witness_vector_bytes": 196
     },
     "reference": {
       "args_sha256": "8252c09e5aeaba1fa108aad450337df4de1247e67d75e53837ae140e05e9ba89",
       "bytes": 504,
       "cycles": 74144,
+      "ecalls": 6,
       "exit": 0,
+      "instructions": 27238,
       "max_vm_stack": 2064,
+      "max_vm_touched": 634880,
       "parent_stack": 2064,
       "parent_touched": 634880,
       "sum_vm_touched": 634880,
       "total": 74144,
       "vms": 1,
-      "witness_sha256": "fa79f010b0bc2ff3ebd6789e298f75fd41a2f8a267b2119c6671a0ea49ea71eb"
+      "witness_payload_bytes": 184,
+      "witness_sha256": "fa79f010b0bc2ff3ebd6789e298f75fd41a2f8a267b2119c6671a0ea49ea71eb",
+      "witness_vector_bytes": 196
     }
   },
   {
@@ -236,28 +316,38 @@
     "native": {
       "args_sha256": "cafb211b6b349d28819d5276c7f09224a4b2c39a6ee154ce6d150b0889807c9d",
       "bytes": 541,
-      "cycles": 22558,
-      "exit": 5,
-      "max_vm_stack": 2928,
-      "parent_stack": 2928,
+      "cycles": 23275,
+      "ecalls": 9,
+      "exit": 83,
+      "instructions": 8664,
+      "max_vm_stack": 3104,
+      "max_vm_touched": 28672,
+      "parent_stack": 3104,
       "parent_touched": 28672,
       "sum_vm_touched": 28672,
       "total": null,
       "vms": 1,
-      "witness_sha256": "d1cd5f96468e01498c52d9a876160edc029f1833f13b3225a33fcc19408a5545"
+      "witness_payload_bytes": 184,
+      "witness_sha256": "d1cd5f96468e01498c52d9a876160edc029f1833f13b3225a33fcc19408a5545",
+      "witness_vector_bytes": 196
     },
     "reference": {
       "args_sha256": "cafb211b6b349d28819d5276c7f09224a4b2c39a6ee154ce6d150b0889807c9d",
       "bytes": 504,
       "cycles": 70540,
+      "ecalls": 6,
       "exit": 83,
+      "instructions": 25398,
       "max_vm_stack": 2064,
+      "max_vm_touched": 634880,
       "parent_stack": 2064,
       "parent_touched": 634880,
       "sum_vm_touched": 634880,
       "total": null,
       "vms": 1,
-      "witness_sha256": "d1cd5f96468e01498c52d9a876160edc029f1833f13b3225a33fcc19408a5545"
+      "witness_payload_bytes": 184,
+      "witness_sha256": "d1cd5f96468e01498c52d9a876160edc029f1833f13b3225a33fcc19408a5545",
+      "witness_vector_bytes": 196
     }
   },
   {
@@ -265,28 +355,38 @@
     "native": {
       "args_sha256": "4aa8eeb1180ebc0b01de8cfc514892f421206b2576b8427413f3eabfa53694d6",
       "bytes": 550,
-      "cycles": 15197,
-      "exit": 5,
-      "max_vm_stack": 2928,
-      "parent_stack": 2928,
+      "cycles": 14535,
+      "ecalls": 7,
+      "exit": 86,
+      "instructions": 4880,
+      "max_vm_stack": 3104,
+      "max_vm_touched": 28672,
+      "parent_stack": 3104,
       "parent_touched": 28672,
       "sum_vm_touched": 28672,
       "total": null,
       "vms": 1,
-      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d",
+      "witness_vector_bytes": 205
     },
     "reference": {
       "args_sha256": "4aa8eeb1180ebc0b01de8cfc514892f421206b2576b8427413f3eabfa53694d6",
       "bytes": 513,
       "cycles": 64283,
+      "ecalls": 6,
       "exit": 86,
+      "instructions": 22252,
       "max_vm_stack": 1904,
+      "max_vm_touched": 634880,
       "parent_stack": 1904,
       "parent_touched": 634880,
       "sum_vm_touched": 634880,
       "total": null,
       "vms": 1,
-      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d",
+      "witness_vector_bytes": 205
     }
   },
   {
@@ -294,28 +394,38 @@
     "native": {
       "args_sha256": "fce3e3d51fc59b34f93c794c55a9109d9af6622241eca78c6f55f6454a586c8d",
       "bytes": 550,
-      "cycles": 19099,
-      "exit": 5,
-      "max_vm_stack": 2928,
-      "parent_stack": 2928,
+      "cycles": 19105,
+      "ecalls": 8,
+      "exit": 80,
+      "instructions": 6841,
+      "max_vm_stack": 3104,
+      "max_vm_touched": 28672,
+      "parent_stack": 3104,
       "parent_touched": 28672,
       "sum_vm_touched": 28672,
       "total": null,
       "vms": 1,
-      "witness_sha256": "b14da89006487f3af1562e05ef88520e622b8785afe1a7ec2e6ccadc94f30ed4"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "b14da89006487f3af1562e05ef88520e622b8785afe1a7ec2e6ccadc94f30ed4",
+      "witness_vector_bytes": 205
     },
     "reference": {
       "args_sha256": "fce3e3d51fc59b34f93c794c55a9109d9af6622241eca78c6f55f6454a586c8d",
       "bytes": 513,
       "cycles": 74862,
+      "ecalls": 7,
       "exit": 80,
+      "instructions": 27535,
       "max_vm_stack": 2912,
+      "max_vm_touched": 634880,
       "parent_stack": 2912,
       "parent_touched": 634880,
       "sum_vm_touched": 634880,
       "total": null,
       "vms": 1,
-      "witness_sha256": "b14da89006487f3af1562e05ef88520e622b8785afe1a7ec2e6ccadc94f30ed4"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "b14da89006487f3af1562e05ef88520e622b8785afe1a7ec2e6ccadc94f30ed4",
+      "witness_vector_bytes": 205
     }
   },
   {
@@ -323,28 +433,38 @@
     "native": {
       "args_sha256": "516440194f4dfd44132eaa0264259ccc73634c742bf6f716ca614743b069d96f",
       "bytes": 550,
-      "cycles": 7977,
-      "exit": 5,
-      "max_vm_stack": 2480,
-      "parent_stack": 2480,
+      "cycles": 7955,
+      "ecalls": 4,
+      "exit": -1,
+      "instructions": 890,
+      "max_vm_stack": 2656,
+      "max_vm_touched": 28672,
+      "parent_stack": 2656,
       "parent_touched": 28672,
       "sum_vm_touched": 28672,
       "total": null,
       "vms": 1,
-      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d",
+      "witness_vector_bytes": 205
     },
     "reference": {
       "args_sha256": "516440194f4dfd44132eaa0264259ccc73634c742bf6f716ca614743b069d96f",
       "bytes": 513,
       "cycles": 56579,
+      "ecalls": 7,
       "exit": -1,
+      "instructions": 16200,
       "max_vm_stack": 2544,
+      "max_vm_touched": 634880,
       "parent_stack": 2544,
       "parent_touched": 634880,
       "sum_vm_touched": 634880,
       "total": null,
       "vms": 1,
-      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d",
+      "witness_vector_bytes": 205
     }
   },
   {
@@ -352,28 +472,38 @@
     "native": {
       "args_sha256": "f87601f05e37ff5634bacc18ae0e415297d5932cb8084ae8dd1588f9cc126bc3",
       "bytes": 550,
-      "cycles": 282354,
+      "cycles": 279074,
+      "ecalls": 44,
       "exit": 0,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "instructions": 23587,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1155072,
-      "total": 282354,
+      "total": 279074,
       "vms": 3,
-      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d",
+      "witness_vector_bytes": 205
     },
     "reference": {
       "args_sha256": "f87601f05e37ff5634bacc18ae0e415297d5932cb8084ae8dd1588f9cc126bc3",
       "bytes": 513,
       "cycles": 234602,
+      "ecalls": 13,
       "exit": 0,
+      "instructions": 54477,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1200128,
       "total": 234602,
       "vms": 2,
-      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d",
+      "witness_vector_bytes": 205
     }
   },
   {
@@ -381,28 +511,38 @@
     "native": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 550,
-      "cycles": 23243,
-      "exit": 5,
-      "max_vm_stack": 2928,
-      "parent_stack": 2928,
+      "cycles": 24001,
+      "ecalls": 9,
+      "exit": 83,
+      "instructions": 8994,
+      "max_vm_stack": 3104,
+      "max_vm_touched": 28672,
+      "parent_stack": 3104,
       "parent_touched": 28672,
       "sum_vm_touched": 28672,
       "total": null,
       "vms": 1,
-      "witness_sha256": "a99d3a811f0f5a3b49137ef6d2d6281f8489eeea8fe8fd30a2d7899a21eb298a"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "a99d3a811f0f5a3b49137ef6d2d6281f8489eeea8fe8fd30a2d7899a21eb298a",
+      "witness_vector_bytes": 205
     },
     "reference": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 513,
       "cycles": 71867,
+      "ecalls": 6,
       "exit": 83,
+      "instructions": 26050,
       "max_vm_stack": 2064,
+      "max_vm_touched": 634880,
       "parent_stack": 2064,
       "parent_touched": 634880,
       "sum_vm_touched": 634880,
       "total": null,
       "vms": 1,
-      "witness_sha256": "a99d3a811f0f5a3b49137ef6d2d6281f8489eeea8fe8fd30a2d7899a21eb298a"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "a99d3a811f0f5a3b49137ef6d2d6281f8489eeea8fe8fd30a2d7899a21eb298a",
+      "witness_vector_bytes": 205
     }
   },
   {
@@ -410,28 +550,38 @@
     "native": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 550,
-      "cycles": 23243,
-      "exit": 5,
-      "max_vm_stack": 2928,
-      "parent_stack": 2928,
+      "cycles": 24001,
+      "ecalls": 9,
+      "exit": 83,
+      "instructions": 8994,
+      "max_vm_stack": 3104,
+      "max_vm_touched": 28672,
+      "parent_stack": 3104,
       "parent_touched": 28672,
       "sum_vm_touched": 28672,
       "total": null,
       "vms": 1,
-      "witness_sha256": "c28306064cb92dc776ebcd86a03a6ee928cc6f5fdd9d5e9bd4e1027706fb8d23"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "c28306064cb92dc776ebcd86a03a6ee928cc6f5fdd9d5e9bd4e1027706fb8d23",
+      "witness_vector_bytes": 205
     },
     "reference": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 513,
       "cycles": 71867,
+      "ecalls": 6,
       "exit": 83,
+      "instructions": 26050,
       "max_vm_stack": 2064,
+      "max_vm_touched": 634880,
       "parent_stack": 2064,
       "parent_touched": 634880,
       "sum_vm_touched": 634880,
       "total": null,
       "vms": 1,
-      "witness_sha256": "c28306064cb92dc776ebcd86a03a6ee928cc6f5fdd9d5e9bd4e1027706fb8d23"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "c28306064cb92dc776ebcd86a03a6ee928cc6f5fdd9d5e9bd4e1027706fb8d23",
+      "witness_vector_bytes": 205
     }
   },
   {
@@ -439,28 +589,38 @@
     "native": {
       "args_sha256": "2662d3ea31d27efb86ac0dc946052a266d5a10d94fa76f24d25b91e1dad40d3c",
       "bytes": 550,
-      "cycles": 35917,
-      "exit": 5,
-      "max_vm_stack": 2928,
-      "parent_stack": 2928,
+      "cycles": 33660,
+      "ecalls": 23,
+      "exit": 82,
+      "instructions": 10348,
+      "max_vm_stack": 3104,
+      "max_vm_touched": 28672,
+      "parent_stack": 3104,
       "parent_touched": 28672,
       "sum_vm_touched": 28672,
       "total": null,
       "vms": 1,
-      "witness_sha256": "3bcd82eb5f56420aa5a0d66d168282631b99b9240eb691a46adf42aaf38521c2"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "3bcd82eb5f56420aa5a0d66d168282631b99b9240eb691a46adf42aaf38521c2",
+      "witness_vector_bytes": 205
     },
     "reference": {
       "args_sha256": "2662d3ea31d27efb86ac0dc946052a266d5a10d94fa76f24d25b91e1dad40d3c",
       "bytes": 513,
       "cycles": 74641,
+      "ecalls": 6,
       "exit": 82,
+      "instructions": 27484,
       "max_vm_stack": 2064,
+      "max_vm_touched": 634880,
       "parent_stack": 2064,
       "parent_touched": 634880,
       "sum_vm_touched": 634880,
       "total": null,
       "vms": 1,
-      "witness_sha256": "3bcd82eb5f56420aa5a0d66d168282631b99b9240eb691a46adf42aaf38521c2"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "3bcd82eb5f56420aa5a0d66d168282631b99b9240eb691a46adf42aaf38521c2",
+      "witness_vector_bytes": 205
     }
   },
   {
@@ -468,28 +628,38 @@
     "native": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 542,
-      "cycles": 23839,
-      "exit": 5,
-      "max_vm_stack": 2928,
-      "parent_stack": 2928,
+      "cycles": 33403,
+      "ecalls": 23,
+      "exit": 85,
+      "instructions": 10250,
+      "max_vm_stack": 3104,
+      "max_vm_touched": 28672,
+      "parent_stack": 3104,
       "parent_touched": 28672,
       "sum_vm_touched": 28672,
       "total": null,
       "vms": 1,
-      "witness_sha256": "f1369139189b17c1e070a5791c8ef5732928124a68b32529cba0cf01ffeb8e1e"
+      "witness_payload_bytes": 185,
+      "witness_sha256": "f1369139189b17c1e070a5791c8ef5732928124a68b32529cba0cf01ffeb8e1e",
+      "witness_vector_bytes": 197
     },
     "reference": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 505,
       "cycles": 75878,
+      "ecalls": 6,
       "exit": 85,
+      "instructions": 28111,
       "max_vm_stack": 2064,
+      "max_vm_touched": 634880,
       "parent_stack": 2064,
       "parent_touched": 634880,
       "sum_vm_touched": 634880,
       "total": null,
       "vms": 1,
-      "witness_sha256": "f1369139189b17c1e070a5791c8ef5732928124a68b32529cba0cf01ffeb8e1e"
+      "witness_payload_bytes": 185,
+      "witness_sha256": "f1369139189b17c1e070a5791c8ef5732928124a68b32529cba0cf01ffeb8e1e",
+      "witness_vector_bytes": 197
     }
   },
   {
@@ -497,28 +667,38 @@
     "native": {
       "args_sha256": "0ddefce89a88d1d023b7f32274ceaacdc3668d41ec6217f4c0e5105161842934",
       "bytes": 560,
-      "cycles": 25128,
-      "exit": 5,
-      "max_vm_stack": 2928,
-      "parent_stack": 2928,
-      "parent_touched": 28672,
-      "sum_vm_touched": 28672,
+      "cycles": 524813,
+      "ecalls": 65,
+      "exit": 85,
+      "instructions": 36975,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
+      "parent_touched": 32768,
+      "sum_vm_touched": 2277376,
       "total": null,
-      "vms": 1,
-      "witness_sha256": "14c37a372dadeb83d23ba05ca1cfd1679281ad8aa7759e559b2257e5fcc844f0"
+      "vms": 5,
+      "witness_payload_bytes": 203,
+      "witness_sha256": "14c37a372dadeb83d23ba05ca1cfd1679281ad8aa7759e559b2257e5fcc844f0",
+      "witness_vector_bytes": 215
     },
     "reference": {
       "args_sha256": "0ddefce89a88d1d023b7f32274ceaacdc3668d41ec6217f4c0e5105161842934",
       "bytes": 523,
       "cycles": 397520,
+      "ecalls": 20,
       "exit": 85,
+      "instructions": 82928,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1765376,
       "total": null,
       "vms": 3,
-      "witness_sha256": "14c37a372dadeb83d23ba05ca1cfd1679281ad8aa7759e559b2257e5fcc844f0"
+      "witness_payload_bytes": 203,
+      "witness_sha256": "14c37a372dadeb83d23ba05ca1cfd1679281ad8aa7759e559b2257e5fcc844f0",
+      "witness_vector_bytes": 215
     }
   },
   {
@@ -526,28 +706,38 @@
     "native": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 560,
-      "cycles": 282950,
+      "cycles": 279259,
+      "ecalls": 44,
       "exit": 0,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "instructions": 23679,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1155072,
-      "total": 282950,
+      "total": 279259,
       "vms": 3,
-      "witness_sha256": "5278a921297941bd341bdb8a89d6d9c62751fc1fb7ce364b7337770fb2edb723"
+      "witness_payload_bytes": 203,
+      "witness_sha256": "5278a921297941bd341bdb8a89d6d9c62751fc1fb7ce364b7337770fb2edb723",
+      "witness_vector_bytes": 215
     },
     "reference": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 523,
       "cycles": 234698,
+      "ecalls": 13,
       "exit": 0,
+      "instructions": 54463,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1200128,
       "total": 234698,
       "vms": 2,
-      "witness_sha256": "5278a921297941bd341bdb8a89d6d9c62751fc1fb7ce364b7337770fb2edb723"
+      "witness_payload_bytes": 203,
+      "witness_sha256": "5278a921297941bd341bdb8a89d6d9c62751fc1fb7ce364b7337770fb2edb723",
+      "witness_vector_bytes": 215
     }
   },
   {
@@ -555,28 +745,38 @@
     "native": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 4647,
-      "cycles": 283416,
+      "cycles": 279535,
+      "ecalls": 44,
       "exit": 0,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "instructions": 23782,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1155072,
-      "total": 283416,
+      "total": 279535,
       "vms": 3,
-      "witness_sha256": "b788f5568f18103c620360df1a4671104713d2ac4b09ef319abdc3a56b2abd49"
+      "witness_payload_bytes": 4290,
+      "witness_sha256": "b788f5568f18103c620360df1a4671104713d2ac4b09ef319abdc3a56b2abd49",
+      "witness_vector_bytes": 4302
     },
     "reference": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 4610,
       "cycles": 235736,
+      "ecalls": 14,
       "exit": 0,
+      "instructions": 54256,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1200128,
       "total": 235736,
       "vms": 2,
-      "witness_sha256": "b788f5568f18103c620360df1a4671104713d2ac4b09ef319abdc3a56b2abd49"
+      "witness_payload_bytes": 4290,
+      "witness_sha256": "b788f5568f18103c620360df1a4671104713d2ac4b09ef319abdc3a56b2abd49",
+      "witness_vector_bytes": 4302
     }
   },
   {
@@ -584,28 +784,38 @@
     "native": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 513,
-      "cycles": 43474,
-      "exit": 5,
-      "max_vm_stack": 4960,
-      "parent_stack": 4960,
+      "cycles": 40165,
+      "ecalls": 32,
+      "exit": 1,
+      "instructions": 11396,
+      "max_vm_stack": 5136,
+      "max_vm_touched": 32768,
+      "parent_stack": 5136,
       "parent_touched": 32768,
       "sum_vm_touched": 32768,
       "total": null,
       "vms": 1,
-      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d",
+      "witness_vector_bytes": 205
     },
     "reference": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 476,
       "cycles": 114011,
+      "ecalls": 10,
       "exit": 1,
+      "instructions": 47685,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 634880,
       "total": null,
       "vms": 1,
-      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d",
+      "witness_vector_bytes": 205
     }
   },
   {
@@ -613,28 +823,38 @@
     "native": {
       "args_sha256": "3430001d8fc17b1f7115c13b8160283430a7a1bc175654b04a0e9e3e5733751d",
       "bytes": 4647,
-      "cycles": 618041,
+      "cycles": 614969,
+      "ecalls": 78,
       "exit": 0,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "instructions": 204061,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 573440,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1163264,
-      "total": 618041,
+      "total": 614969,
       "vms": 3,
-      "witness_sha256": "b1d97bdc0f3a849646ef8f025126449cf7289139361eb4771c6a2d6a01e10f0c"
+      "witness_payload_bytes": 4290,
+      "witness_sha256": "b1d97bdc0f3a849646ef8f025126449cf7289139361eb4771c6a2d6a01e10f0c",
+      "witness_vector_bytes": 4302
     },
     "reference": {
       "args_sha256": "3430001d8fc17b1f7115c13b8160283430a7a1bc175654b04a0e9e3e5733751d",
       "bytes": 4610,
       "cycles": 989995,
+      "ecalls": 14,
       "exit": 0,
+      "instructions": 460319,
       "max_vm_stack": 2880,
+      "max_vm_touched": 634880,
       "parent_stack": 2880,
       "parent_touched": 634880,
       "sum_vm_touched": 1208320,
       "total": 989995,
       "vms": 2,
-      "witness_sha256": "b1d97bdc0f3a849646ef8f025126449cf7289139361eb4771c6a2d6a01e10f0c"
+      "witness_payload_bytes": 4290,
+      "witness_sha256": "b1d97bdc0f3a849646ef8f025126449cf7289139361eb4771c6a2d6a01e10f0c",
+      "witness_vector_bytes": 4302
     }
   },
   {
@@ -642,28 +862,38 @@
     "native": {
       "args_sha256": "f4e59c36b983e94d457b67574d406d8e8197736c075cb41b84fdfe873a977088",
       "bytes": 2854,
-      "cycles": 524637,
+      "cycles": 531272,
+      "ecalls": 72,
       "exit": 0,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "instructions": 153867,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1155072,
-      "total": 524637,
+      "total": 531272,
       "vms": 3,
-      "witness_sha256": "999c4971ff0c0b71bb2c0eef99fddaaee24bdd5f5ea509b3c6fc89ef49391144"
+      "witness_payload_bytes": 2497,
+      "witness_sha256": "999c4971ff0c0b71bb2c0eef99fddaaee24bdd5f5ea509b3c6fc89ef49391144",
+      "witness_vector_bytes": 2509
     },
     "reference": {
       "args_sha256": "f4e59c36b983e94d457b67574d406d8e8197736c075cb41b84fdfe873a977088",
       "bytes": 2817,
       "cycles": 347650,
+      "ecalls": 14,
       "exit": 0,
+      "instructions": 131047,
       "max_vm_stack": 2880,
+      "max_vm_touched": 634880,
       "parent_stack": 2880,
       "parent_touched": 634880,
       "sum_vm_touched": 1200128,
       "total": 347650,
       "vms": 2,
-      "witness_sha256": "999c4971ff0c0b71bb2c0eef99fddaaee24bdd5f5ea509b3c6fc89ef49391144"
+      "witness_payload_bytes": 2497,
+      "witness_sha256": "999c4971ff0c0b71bb2c0eef99fddaaee24bdd5f5ea509b3c6fc89ef49391144",
+      "witness_vector_bytes": 2509
     }
   },
   {
@@ -671,28 +901,38 @@
     "native": {
       "args_sha256": "bce7ce440e093df77814c9bc123a148359ea8860ed9d77ffb1b277497bf184f3",
       "bytes": 542,
-      "cycles": 23839,
-      "exit": 5,
-      "max_vm_stack": 2928,
-      "parent_stack": 2928,
+      "cycles": 33383,
+      "ecalls": 23,
+      "exit": 82,
+      "instructions": 10241,
+      "max_vm_stack": 3104,
+      "max_vm_touched": 28672,
+      "parent_stack": 3104,
       "parent_touched": 28672,
       "sum_vm_touched": 28672,
       "total": null,
       "vms": 1,
-      "witness_sha256": "2fd0100d4d88937602f5f3609ad45165d997a8e0c91ed1557781240748ff89aa"
+      "witness_payload_bytes": 185,
+      "witness_sha256": "2fd0100d4d88937602f5f3609ad45165d997a8e0c91ed1557781240748ff89aa",
+      "witness_vector_bytes": 197
     },
     "reference": {
       "args_sha256": "bce7ce440e093df77814c9bc123a148359ea8860ed9d77ffb1b277497bf184f3",
       "bytes": 505,
       "cycles": 74637,
+      "ecalls": 6,
       "exit": 82,
+      "instructions": 27484,
       "max_vm_stack": 2064,
+      "max_vm_touched": 634880,
       "parent_stack": 2064,
       "parent_touched": 634880,
       "sum_vm_touched": 634880,
       "total": null,
       "vms": 1,
-      "witness_sha256": "2fd0100d4d88937602f5f3609ad45165d997a8e0c91ed1557781240748ff89aa"
+      "witness_payload_bytes": 185,
+      "witness_sha256": "2fd0100d4d88937602f5f3609ad45165d997a8e0c91ed1557781240748ff89aa",
+      "witness_vector_bytes": 197
     }
   },
   {
@@ -700,28 +940,38 @@
     "native": {
       "args_sha256": "e545ededb94e9ef997cd654800bba789ca060eb3d77e60c12e7f3eaac115ac06",
       "bytes": 551,
-      "cycles": 24521,
-      "exit": 5,
-      "max_vm_stack": 2928,
-      "parent_stack": 2928,
-      "parent_touched": 28672,
-      "sum_vm_touched": 28672,
+      "cycles": 266786,
+      "ecalls": 44,
+      "exit": 84,
+      "instructions": 17094,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
+      "parent_touched": 32768,
+      "sum_vm_touched": 1155072,
       "total": null,
-      "vms": 1,
-      "witness_sha256": "56988944d90714431475801688212d7e010425438208d1f42a3e73b29d7c3ba5"
+      "vms": 3,
+      "witness_payload_bytes": 194,
+      "witness_sha256": "56988944d90714431475801688212d7e010425438208d1f42a3e73b29d7c3ba5",
+      "witness_vector_bytes": 206
     },
     "reference": {
       "args_sha256": "e545ededb94e9ef997cd654800bba789ca060eb3d77e60c12e7f3eaac115ac06",
       "bytes": 514,
       "cycles": 228003,
+      "ecalls": 14,
       "exit": 84,
+      "instructions": 50742,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1200128,
       "total": null,
       "vms": 2,
-      "witness_sha256": "56988944d90714431475801688212d7e010425438208d1f42a3e73b29d7c3ba5"
+      "witness_payload_bytes": 194,
+      "witness_sha256": "56988944d90714431475801688212d7e010425438208d1f42a3e73b29d7c3ba5",
+      "witness_vector_bytes": 206
     }
   },
   {
@@ -729,28 +979,38 @@
     "native": {
       "args_sha256": "52ec604922375af01cef581ba7ecee37f1e498f58a707be7f4902cff9cd007c6",
       "bytes": 550,
-      "cycles": 282353,
+      "cycles": 279074,
+      "ecalls": 44,
       "exit": 0,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "instructions": 23587,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1155072,
-      "total": 282353,
+      "total": 279074,
       "vms": 3,
-      "witness_sha256": "3b8b5ccfb7f164f832423d8b8960c5275a245925ff6de26775091ad33ce98503"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "3b8b5ccfb7f164f832423d8b8960c5275a245925ff6de26775091ad33ce98503",
+      "witness_vector_bytes": 205
     },
     "reference": {
       "args_sha256": "52ec604922375af01cef581ba7ecee37f1e498f58a707be7f4902cff9cd007c6",
       "bytes": 513,
       "cycles": 234623,
+      "ecalls": 13,
       "exit": 0,
+      "instructions": 54472,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1200128,
       "total": 234623,
       "vms": 2,
-      "witness_sha256": "3b8b5ccfb7f164f832423d8b8960c5275a245925ff6de26775091ad33ce98503"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "3b8b5ccfb7f164f832423d8b8960c5275a245925ff6de26775091ad33ce98503",
+      "witness_vector_bytes": 205
     }
   },
   {
@@ -758,28 +1018,38 @@
     "native": {
       "args_sha256": "df9424783a8f696b6381d3d55d74e1f25ed19b16326d3ae1dd467d65d6d9775c",
       "bytes": 550,
-      "cycles": 283549,
+      "cycles": 279166,
+      "ecalls": 44,
       "exit": 0,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "instructions": 23629,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1155072,
-      "total": 283549,
+      "total": 279166,
       "vms": 3,
-      "witness_sha256": "cd66e247ff55e9b7a8b1fd4e2d3d4f0c55e435be82b9539ccc5eeba99ccb8fa6"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "cd66e247ff55e9b7a8b1fd4e2d3d4f0c55e435be82b9539ccc5eeba99ccb8fa6",
+      "witness_vector_bytes": 205
     },
     "reference": {
       "args_sha256": "df9424783a8f696b6381d3d55d74e1f25ed19b16326d3ae1dd467d65d6d9775c",
       "bytes": 513,
       "cycles": 234624,
+      "ecalls": 13,
       "exit": 0,
+      "instructions": 54473,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1200128,
       "total": 234624,
       "vms": 2,
-      "witness_sha256": "cd66e247ff55e9b7a8b1fd4e2d3d4f0c55e435be82b9539ccc5eeba99ccb8fa6"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "cd66e247ff55e9b7a8b1fd4e2d3d4f0c55e435be82b9539ccc5eeba99ccb8fa6",
+      "witness_vector_bytes": 205
     }
   },
   {
@@ -787,28 +1057,38 @@
     "native": {
       "args_sha256": "fcffee72f3f9f9a5087cc914dfa8c1763a132b1c5a5377afdd48e967a17a0138",
       "bytes": 550,
-      "cycles": 42990,
-      "exit": 5,
-      "max_vm_stack": 4960,
-      "parent_stack": 4960,
+      "cycles": 35429,
+      "ecalls": 24,
+      "exit": 81,
+      "instructions": 10995,
+      "max_vm_stack": 4736,
+      "max_vm_touched": 32768,
+      "parent_stack": 4736,
       "parent_touched": 32768,
       "sum_vm_touched": 32768,
       "total": null,
       "vms": 1,
-      "witness_sha256": "77b942f373ba586de230483296e711b55f6fd0dba847a2f766d92201a4e72a53"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "77b942f373ba586de230483296e711b55f6fd0dba847a2f766d92201a4e72a53",
+      "witness_vector_bytes": 205
     },
     "reference": {
       "args_sha256": "fcffee72f3f9f9a5087cc914dfa8c1763a132b1c5a5377afdd48e967a17a0138",
       "bytes": 513,
       "cycles": 111420,
+      "ecalls": 7,
       "exit": 81,
+      "instructions": 47130,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 634880,
       "total": null,
       "vms": 1,
-      "witness_sha256": "77b942f373ba586de230483296e711b55f6fd0dba847a2f766d92201a4e72a53"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "77b942f373ba586de230483296e711b55f6fd0dba847a2f766d92201a4e72a53",
+      "witness_vector_bytes": 205
     }
   },
   {
@@ -816,28 +1096,38 @@
     "native": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 550,
-      "cycles": 279727,
+      "cycles": 277704,
+      "ecalls": 42,
       "exit": 0,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "instructions": 23395,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1155072,
-      "total": 279727,
+      "total": 277704,
       "vms": 3,
-      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d",
+      "witness_vector_bytes": 205
     },
     "reference": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 513,
       "cycles": 234623,
+      "ecalls": 13,
       "exit": 0,
+      "instructions": 54472,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1200128,
       "total": 234623,
       "vms": 2,
-      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "bba8ad8b2b7e608cb51ef8f6e33c5957d62da7010ddea56df5a918296e725e9d",
+      "witness_vector_bytes": 205
     }
   },
   {
@@ -845,28 +1135,38 @@
     "native": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 602,
-      "cycles": 282353,
+      "cycles": 279074,
+      "ecalls": 44,
       "exit": 0,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "instructions": 23587,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1155072,
-      "total": 300381,
+      "total": 297102,
       "vms": 3,
-      "witness_sha256": "42151ecb1e9cf963c3de710e11af16fe303d6562ae28f2c2af849b344f86127e"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "42151ecb1e9cf963c3de710e11af16fe303d6562ae28f2c2af849b344f86127e",
+      "witness_vector_bytes": 213
     },
     "reference": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 565,
       "cycles": 234623,
+      "ecalls": 13,
       "exit": 0,
+      "instructions": 54472,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1200128,
       "total": 252651,
       "vms": 2,
-      "witness_sha256": "42151ecb1e9cf963c3de710e11af16fe303d6562ae28f2c2af849b344f86127e"
+      "witness_payload_bytes": 193,
+      "witness_sha256": "42151ecb1e9cf963c3de710e11af16fe303d6562ae28f2c2af849b344f86127e",
+      "witness_vector_bytes": 213
     }
   },
   {
@@ -874,28 +1174,38 @@
     "native": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 603,
-      "cycles": 282353,
+      "cycles": 279074,
+      "ecalls": 44,
       "exit": 0,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "instructions": 23587,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 565248,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1155072,
-      "total": 282353,
+      "total": 279074,
       "vms": 3,
-      "witness_sha256": "23b61faaa78f0307bbb5508dbb0300dcc9805c13f4002b7ab75012d679eedb0b"
+      "witness_payload_bytes": 194,
+      "witness_sha256": "23b61faaa78f0307bbb5508dbb0300dcc9805c13f4002b7ab75012d679eedb0b",
+      "witness_vector_bytes": 214
     },
     "reference": {
       "args_sha256": "7d59ba9649a36f7ccb86b37cfad557bfba5531c214babc35764173a2cfba1e37",
       "bytes": 566,
       "cycles": 234623,
+      "ecalls": 13,
       "exit": 0,
+      "instructions": 54472,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1200128,
       "total": 234623,
       "vms": 2,
-      "witness_sha256": "23b61faaa78f0307bbb5508dbb0300dcc9805c13f4002b7ab75012d679eedb0b"
+      "witness_payload_bytes": 194,
+      "witness_sha256": "23b61faaa78f0307bbb5508dbb0300dcc9805c13f4002b7ab75012d679eedb0b",
+      "witness_vector_bytes": 214
     }
   },
   {
@@ -903,28 +1213,38 @@
     "native": {
       "args_sha256": "0b6a07929ec09ad4e79941645383bd20384ebc50d28f6917469792cd503f619f",
       "bytes": 735,
-      "cycles": 511942,
+      "cycles": 506131,
+      "ecalls": 61,
       "exit": 0,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "instructions": 74844,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 634880,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1789952,
-      "total": 511942,
+      "total": 506131,
       "vms": 4,
-      "witness_sha256": "bd45c3821600563b431b5756622fafc83aa7b8fc79ed5d557f5712aa8349f83e"
+      "witness_payload_bytes": 341,
+      "witness_sha256": "bd45c3821600563b431b5756622fafc83aa7b8fc79ed5d557f5712aa8349f83e",
+      "witness_vector_bytes": 353
     },
     "reference": {
       "args_sha256": "0b6a07929ec09ad4e79941645383bd20384ebc50d28f6917469792cd503f619f",
       "bytes": 661,
       "cycles": 454338,
+      "ecalls": 22,
       "exit": 0,
+      "instructions": 103421,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1835008,
       "total": 454338,
       "vms": 3,
-      "witness_sha256": "bd45c3821600563b431b5756622fafc83aa7b8fc79ed5d557f5712aa8349f83e"
+      "witness_payload_bytes": 341,
+      "witness_sha256": "bd45c3821600563b431b5756622fafc83aa7b8fc79ed5d557f5712aa8349f83e",
+      "witness_vector_bytes": 353
     }
   },
   {
@@ -932,28 +1252,38 @@
     "native": {
       "args_sha256": "fda59572ceef1ef18763b4ed8e84ec2ac067c45781479b2d0805faf96a6cd553",
       "bytes": 735,
-      "cycles": 505235,
-      "exit": 1,
-      "max_vm_stack": 5152,
-      "parent_stack": 5152,
+      "cycles": 499427,
+      "ecalls": 62,
+      "exit": 84,
+      "instructions": 71063,
+      "max_vm_stack": 5328,
+      "max_vm_touched": 634880,
+      "parent_stack": 5328,
       "parent_touched": 32768,
       "sum_vm_touched": 1789952,
       "total": null,
       "vms": 4,
-      "witness_sha256": "41f2daa47c44052bd67662dba75698b9952c83c3a42b198d7609b29be6830391"
+      "witness_payload_bytes": 341,
+      "witness_sha256": "41f2daa47c44052bd67662dba75698b9952c83c3a42b198d7609b29be6830391",
+      "witness_vector_bytes": 353
     },
     "reference": {
       "args_sha256": "fda59572ceef1ef18763b4ed8e84ec2ac067c45781479b2d0805faf96a6cd553",
       "bytes": 661,
       "cycles": 453302,
+      "ecalls": 24,
       "exit": 84,
+      "instructions": 102405,
       "max_vm_stack": 2864,
+      "max_vm_touched": 634880,
       "parent_stack": 2864,
       "parent_touched": 634880,
       "sum_vm_touched": 1835008,
       "total": null,
       "vms": 3,
-      "witness_sha256": "41f2daa47c44052bd67662dba75698b9952c83c3a42b198d7609b29be6830391"
+      "witness_payload_bytes": 341,
+      "witness_sha256": "41f2daa47c44052bd67662dba75698b9952c83c3a42b198d7609b29be6830391",
+      "witness_vector_bytes": 353
     }
   }
 ]

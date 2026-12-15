@@ -4,10 +4,10 @@
 fn u32_le(value: usize) -> [u8; 4] {
     u32::try_from(value).unwrap().to_le_bytes()
 }
-fn bytes(data: &[u8]) -> Vec<u8> {
+pub fn bytes(data: &[u8]) -> Vec<u8> {
     [u32_le(data.len()).as_slice(), data].concat()
 }
-fn table(fields: &[Vec<u8>]) -> Vec<u8> {
+pub fn table(fields: &[Vec<u8>]) -> Vec<u8> {
     let mut offset = 4 + 4 * fields.len();
     let mut out = u32_le(offset + fields.iter().map(Vec::len).sum::<usize>()).to_vec();
     for field in fields {

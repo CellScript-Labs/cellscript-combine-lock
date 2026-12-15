@@ -1,0 +1,200 @@
+// SPDX-License-Identifier: MIT
+module ranges;
+
+struct Prefix has fixed, serializable {
+    total: u32,
+    code: u32,
+    tag: u32,
+    args: u32,
+    code_hash: Hash,
+    hash_type: u8,
+    width: u32,
+}
+
+const WORD: u64 = encoded_size::<Hash>();
+const ARGS: u64 = encoded_size::<Prefix>();
+const CURRENT: u64 = ARGS + WORD;
+
+pub enum Status {
+    Complete,
+    Malformed,
+    Conflict,
+    Forbidden,
+    Broken,
+    Changed,
+    MissingOwner,
+    DuplicateOwner,
+    Bypass,
+    Execute,
+    Unrelated,
+}
+
+pub fn prefix() -> u64 {
+    return ARGS;
+}
+
+pub fn registered(cell: SourceView, registry: Hash) -> bool {
+    return ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == registry;
+}
+
+// Each interval is [current, next). Compare bytes in wire order. The first
+// Lock argument is the registry ID and the second is the current key.
+fn octet(cell: SourceView, upper: bool, index: u64) -> u64 {
+    if upper { return ckb::cell_data_u8(cell, index); }
+    return ckb::cell_lock_u8(cell, CURRENT + index);
+}
+
+enum Ordering { Less, Equal, Greater, }
+
+fn compare(a: SourceView, high_a: bool, b: SourceView, high_b: bool) -> Ordering {
+    for k in 0..32 {
+        let left = octet(a, high_a, k);
+        let right = octet(b, high_b, k);
+        if left < right { return Ordering::Less; }
+        if left > right { return Ordering::Greater; }
+    }
+    return Ordering::Equal;
+}
+
+fn valid(cell: SourceView) -> bool {
+    return ckb::cell_lock_size(cell) >= CURRENT + WORD && ckb::cell_data_size(cell) >= WORD
+        && compare(cell, false, cell, true) == Ordering::Less;
+}
+
+fn inside(old: SourceView, item: SourceView) -> bool {
+    return compare(old, false, item, false) != Ordering::Greater
+        && compare(item, true, old, true) != Ordering::Greater;
+}
+
+fn overlaps(cell: SourceView, registry: Hash, prior: u64) -> bool {
+    for j in 0..prior {
+        let other = source::input_view(j);
+        if registered(other, registry)
+            && compare(cell, true, other, false) == Ordering::Greater
+            && compare(other, true, cell, false) == Ordering::Greater { return true; }
+    }
+    return false;
+}
+
+fn covered(item: SourceView, registry: Hash, inputs: u64) -> bool {
+    for j in 0..inputs {
+        let old = source::input_view(j);
+        if registered(old, registry) && inside(old, item) { return true; }
+    }
+    return false;
+}
+
+// Find the next interval by its lower endpoint, independent of output order.
+// There is no match when the endpoint is absent or duplicated.
+fn locate(key: SourceView, upper: bool, registry: Hash, outputs: u64) -> u64 {
+    let mut found = outputs;
+    for j in 0..outputs {
+        let candidate = source::output_view(j);
+        if registered(candidate, registry)
+            && compare(key, upper, candidate, false) == Ordering::Equal {
+            if found != outputs { return outputs; }
+            found = j;
+        }
+    }
+    return found;
+}
+
+// A valid chain starts at the old lower bound, reaches the old upper bound
+// and visits every contained output. Strictly increasing keys rule out cycles.
+fn continuous(old: SourceView, registry: Hash, outputs: u64) -> bool {
+    let mut count: u64 = 0;
+    for j in 0..outputs {
+        let item = source::output_view(j);
+        if registered(item, registry) && inside(old, item) { count += 1; }
+    }
+    if count == 0 { return false; }
+    let mut index = locate(old, false, registry, outputs);
+    for step in 0..count {
+        if index >= outputs { return false; }
+        let item = source::output_view(index);
+        if compare(item, true, old, true) == Ordering::Equal { return step + 1 == count; }
+        index = locate(item, true, registry, outputs);
+    }
+    return false;
+}
+
+fn unchanged(old: SourceView, head: SourceView) -> bool {
+    if ckb::cell_capacity(old) != ckb::cell_capacity(head)
+        || ckb::cell_lock_hash(old) != ckb::cell_lock_hash(head) { return false; }
+    let size = ckb::cell_data_size(old);
+    if size != ckb::cell_data_size(head) { return false; }
+    for k in WORD..size {
+        if ckb::cell_data_u8(old, k) != ckb::cell_data_u8(head, k) { return false; }
+    }
+    return true;
+}
+
+fn owners(item: SourceView, inputs: u64) -> Status {
+    let target = ckb::cell_lock_hash(item);
+    let mut found = false;
+    for k in 0..inputs {
+        if ckb::cell_lock_hash(source::input(k)) == target {
+            if found { return Status::DuplicateOwner; }
+            found = true;
+        }
+    }
+    if !found { return Status::MissingOwner; }
+    return Status::Complete;
+}
+
+fn authorize(old: SourceView, registry: Hash, inputs: u64, outputs: u64, wrapper: bool) -> Status {
+    let first = locate(old, false, registry, outputs);
+    let head = source::output_view(first);
+    if compare(head, true, old, true) == Ordering::Equal {
+        if wrapper {
+            if ckb::cell_lock_hash(old) == ckb::current_script_hash() { return Status::Execute; }
+        } else if ckb::cell_lock_hash(old) != ckb::cell_lock_hash(head) { return Status::Changed; }
+        return Status::Complete;
+    }
+    if !unchanged(old, head) { return Status::Changed; }
+    if wrapper {
+        if ckb::cell_lock_hash(old) == ckb::current_script_hash() { return Status::Bypass; }
+        return Status::Execute;
+    }
+    let mut cursor = first;
+    for k in 0..outputs {
+        let current = source::output_view(cursor);
+        if compare(current, true, old, true) == Ordering::Equal { return Status::Complete; }
+        cursor = locate(current, true, registry, outputs);
+        let result = owners(source::output_view(cursor), inputs);
+        if result != Status::Complete { return result; }
+    }
+    return Status::Broken;
+}
+
+pub fn check(registry: Hash, wrapper: bool) -> Status {
+    let inputs = ckb::cell_count(source::input(0));
+    let outputs = ckb::cell_count(source::output(0));
+    for i in 0..inputs {
+        let old = source::input_view(i);
+        if registered(old, registry) {
+            if !valid(old) { return Status::Malformed; }
+            if overlaps(old, registry, i) { return Status::Conflict; }
+        }
+    }
+    for j in 0..outputs {
+        let item = source::output_view(j);
+        if registered(item, registry) {
+            if !valid(item) { return Status::Malformed; }
+            if !covered(item, registry, inputs) { return Status::Conflict; }
+        } else if ckb::cell_has_type(item) { return Status::Forbidden; }
+    }
+    for i in 0..inputs {
+        let old = source::input_view(i);
+        if registered(old, registry) && !continuous(old, registry, outputs) { return Status::Broken; }
+    }
+    for i in 0..inputs {
+        let old = source::input_view(i);
+        if registered(old, registry) {
+            let result = authorize(old, registry, inputs, outputs, wrapper);
+            if result != Status::Complete { return result; }
+        }
+    }
+    if wrapper { return Status::Unrelated; }
+    return Status::Complete;
+}

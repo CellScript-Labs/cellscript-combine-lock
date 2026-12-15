@@ -1,0 +1,16 @@
+version = 5
+schema = "cellscript-lock-v0.30-single-package-coordinate-v1"
+resolver_model = "single-package-coordinate-v1"
+
+[package]
+edition = "2027"
+name = "ranges"
+version = "0.1.0"
+source_hash = "81528734ec7f5a3b27fcfd788dfe9c280a88c63cbf159eb7484458b0b279e637"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[root]
+manifest_digest = "sha256:c843156e55f742f72bd55fdbb3e0ca9631a1b5258544c1b253b64ed7b0414807"
+
+[dependencies]

@@ -1,10 +1,10 @@
 # Combine Lock in CellScript
 
-[Signed replay on 0.40](research/checked-v17/) covers 1 entry and 46 proof records in each admission mode. Both modes passed 3 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
+[Earlier signed replay on 0.40](research/checked-v17/) covers 1 entry and 46 proof records in each admission mode. Both modes passed 3 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
 
 **[0.40 signed deployment](research/admission/)** — Both generated SDKs reconstruct the native spend and the mixed spend with their nested Lock witnesses intact. The port-only spend falls outside native admission. The child verifier remains a trusted dependency.
 
-An independent MIT implementation of the direct Lock entry in
+An independent MIT implementation of the Combine Lock, global registry and wrapper in
 [Cryptape's 2023 Combine Lock PoC](https://github.com/cryptape/ckb-combine-lock-poc/tree/446fc2a3dc1d476b35fa47e44eae9ed92c0d6179).
 The [CellScript source](combine/src/main.cell) authenticates the child
 configuration, selects a branch and requires every child in that branch
@@ -31,17 +31,20 @@ endorsement, audit or production approval.
 | Evidence | Result |
 | --- | --- |
 | [Historical debugger](docs/historical.tsv) | 13 of 13 upstream Combine Lock group executions produce the expected result |
-| [Current VM](docs/results.json) | 33 of 33 paired verdicts match the port, with 16 acceptances and 17 rejections |
+| [Current VM](docs/results.json) | 33 of 33 numeric exits match the port, with 16 acceptances and 17 rejections |
+| [Registry](docs/registry.json) | 25 matching exits for initialization, updates and interval splitting |
+| [Wrapper](docs/wrapper.json) | 18 matching exits including configured and witness-supplied execution |
+| [Joint insertion](docs/joint.json) | Both Locks and the Type validate one transaction on each arm in CKB-VM |
 | [Signed local CKB](docs/SIGNED.md) | Three committed spends and 12 rejected controls, including a mixed two-group spend |
-| [Recipe and ProtocolBundle](research/admission/README.md) | Both modes restore the exact 636-byte native and 947-byte mixed transactions |
-| [Compiler checks](docs/compiler.json) | Zero strict issues, 45 runtime records and one trusted-external record at the public compiler pin |
+| [Earlier Recipe and ProtocolBundle study](research/admission/README.md) | Both modes restore the exact 636-byte native and 947-byte mixed transactions |
+| [Compiler checks](docs/compiler.json) | Zero strict issues in the three new builds |
 
-All 17 paired rejections have different numeric exits. Group execution
-and witness content are the comparison criteria. The current Lock uses
-a pinned [Rust adapter](adapter/src/main.rs) to format two C strings and
-run the selected child. It adds one VM per selected child. Accepted cases
-cost 11.14% more cycles in aggregate. Including the adapter, the two
-programs use 26,520 bytes versus the port's 91,000 bytes.
+The direct Lock propagates all 17 rejection codes, including an earlier
+child failure before a later missing witness. Its [adapter](adapter/src/main.rs)
+formats the child arguments. The [registry](registry/src/main.cell) runs
+entirely in CellScript. The [wrapper](wrapper/src/main.cell) validates
+configuration chains and registry membership. Dynamic calls use a pinned
+copy of the original wrapper. See [costs and boundaries](docs/VERIFICATION.md).
 
 ## Run
 
@@ -54,8 +57,7 @@ archived checks. All generated binaries stay in ignored build directories.
 rustup toolchain install 1.97.1 --profile minimal --component rustfmt,clippy --target riscv64imac-unknown-none-elf
 rustup toolchain install 1.76.0 --profile minimal
 ./scripts/check.sh
-# Both generated wallets, using Node.js 22.18.0
-./research/admission/replay.sh
+
 ```
 
 The [earlier deployment](research/current/) uses a separate checkout with its original compiler and signed transactions.
@@ -71,6 +73,5 @@ external interoperability. No claim is made about spending a deployed
 The native parent accepts the direct witness configuration. A deployed
 port may act as a nested child. Invoking the native program itself through
 an upstream argv cursor or registry-provided configuration remains outside
-this implementation. The separate global registry, lock wrapper and child
-cryptography remain external. The host tests use the original example
+this implementation. The wrapper selects the original child ABI. Child cryptography remains external. The host tests use the original example
 child, its pinned auth program and the integration chain's secp data.

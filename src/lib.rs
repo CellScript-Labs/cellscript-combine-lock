@@ -12,7 +12,7 @@ pub fn sha(data: &[u8]) -> String {
 
 pub fn compile(src: &str, dir: &Utf8Path, diagnostics: CompilerDiagnostics) -> Value {
     fs::create_dir_all(dir).unwrap();
-    let elf = dir.join("combine.elf");
+    let elf = dir.join(format!("{src}.elf"));
     let program = cellscript::compile_path_with_executable_surface_policy(
         src,
         CompileOptions {
@@ -21,7 +21,11 @@ pub fn compile(src: &str, dir: &Utf8Path, diagnostics: CompilerDiagnostics) -> V
             target_profile: Some("ckb".into()),
             ..Default::default()
         },
-        Some(CompileEntryScope::Lock("unlock".into())),
+        Some(if src == "registry" {
+            CompileEntryScope::Action("verify".into())
+        } else {
+            CompileEntryScope::Lock("unlock".into())
+        }),
         ExecutableSurfacePolicy::DenyFailClosed,
     )
     .unwrap_or_else(|e| panic!("{e:?}"));
@@ -42,7 +46,27 @@ pub fn compile(src: &str, dir: &Utf8Path, diagnostics: CompilerDiagnostics) -> V
     let strict = cellscript::proof_plan::soundness::check_metadata(&program.metadata, true);
     assert_eq!(strict.issue_count, 0, "{:?}", strict.issues);
     let plan = &program.metadata.runtime.proof_plan;
-    assert_eq!(plan.len(), 46);
+    if src != "combine" {
+        let meta = serde_json::to_value(&program.metadata).unwrap();
+        let external = meta["runtime"]["trusted_external_verifiers"].as_array().map_or(&[][..], Vec::as_slice);
+        assert_eq!(external.len(), usize::from(src == "wrapper"));
+        assert_eq!(plan.iter().filter(|p| p.status == "trusted-external").count(), external.len());
+        for proof in plan {
+            assert_eq!(proof.codegen_coverage_status, "covered");
+            assert!(proof.on_chain_checked);
+        }
+        if src == "wrapper" {
+            assert_eq!(external[0]["compiler_proves_internal_semantics"], false);
+            assert_eq!(
+                external[0]["code_hash"],
+                hex::encode(ckb_hash::blake2b_256(fs::read("target/reference/lock-wrapper").unwrap()))
+            );
+        }
+        return json!({"elf_sha256":sha(&program.artifact_bytes),"elf_bytes":program.artifact_bytes.len(),
+            "proof_records":plan.len(),"strict_issues":strict.issue_count,"trusted_verifiers":external,
+            "semantic_equivalence_claimed":checked.semantic_equivalence_claimed});
+    }
+    assert!(plan.iter().any(|p| p.feature == "combine::policy::CombineError::UnlockFailed"));
     for feature in
         ["source-cell-dep:CellDep#$for_index", "source-cell-dep:CellDep#$adapter", "spawn-wait-checked:CellDep#$adapter"]
     {
@@ -51,7 +75,13 @@ pub fn compile(src: &str, dir: &Utf8Path, diagnostics: CompilerDiagnostics) -> V
     assert_eq!(plan.iter().filter(|p| p.status == "trusted-external").count(), 1);
     for p in plan {
         assert_eq!(p.codegen_coverage_status, "covered");
-        assert!(p.status == "trusted-external" || (p.status == "ckb-runtime" && p.on_chain_checked));
+        if p.category == "failure-abi" {
+            assert!(p.feature.starts_with("combine::policy::CombineError::"));
+            assert_eq!(p.status, "checked");
+            assert!(p.on_chain_checked);
+        } else {
+            assert!(p.status == "trusted-external" || (p.status == "ckb-runtime" && p.on_chain_checked));
+        }
     }
     let metadata = serde_json::to_value(&program.metadata).unwrap();
     let [verifier] = metadata["runtime"]["trusted_external_verifiers"].as_array().unwrap().as_slice() else {

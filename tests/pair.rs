@@ -175,6 +175,11 @@ fn execute(case: &Case, mode: &str) -> Value {
     let stack = trace.vms.iter().map(|v| v.observed_stack_bytes).max().unwrap();
     let touched = trace.vms.iter().map(|v| v.touched_guest_page_bytes).sum::<u64>();
     json!({"exit":exit,"cycles":trace.authoritative_cycles,"total":r.ok(),"vms":trace.vms.len(),"bytes":tx.data().as_slice().len(),
+           "witness_vector_bytes":tx.data().witnesses().as_slice().len(),
+           "witness_payload_bytes":tx.data().witnesses().into_iter().map(|w| w.raw_data().len()).sum::<usize>(),
+           "instructions":trace.vms.iter().map(|v|v.instructions.values().sum::<u64>()).sum::<u64>(),
+           "ecalls":trace.vms.iter().map(|v|v.syscalls.values().sum::<u64>()).sum::<u64>(),
+           "max_vm_touched":trace.vms.iter().map(|v|v.touched_guest_page_bytes).max().unwrap(),
            "parent_stack":v.observed_stack_bytes,"parent_touched":v.touched_guest_page_bytes,"max_vm_stack":stack,"sum_vm_touched":touched,
            "args_sha256":cellscript_combine_lock::sha(&lock.args().raw_data()), "witness_sha256":cellscript_combine_lock::sha(tx.data().witnesses().as_slice())})
 }
@@ -191,7 +196,7 @@ fn paired() {
         assert_eq!(reference["witness_sha256"], native["witness_sha256"]);
         assert_eq!(reference["args_sha256"], native["args_sha256"]);
         assert_eq!(reference["exit"], expected, "{name}");
-        assert_eq!(native["exit"] == 0, expected == 0, "{name}");
+        assert_eq!(native["exit"], expected, "{name}");
         rows.push(json!({"name":name,"reference":reference,"native":native}));
     }
     fs::write("target/results.json", serde_json::to_string_pretty(&rows).unwrap() + "\n").unwrap();
@@ -213,3 +218,6 @@ fn exact_shim_identity() {
         assert_eq!(result["vms"], 1);
     }
 }
+
+#[path = "support/registry.rs"]
+mod registry;

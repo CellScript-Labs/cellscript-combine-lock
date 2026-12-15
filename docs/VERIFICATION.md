@@ -14,8 +14,7 @@ before selecting a route. A route is an ordered list of child indices.
 An unused reference can point outside the child array. A selected
 reference must resolve. An empty route permits unlocking when explicitly
 committed by the owner. Repeated child indices invoke the child repeatedly.
-Extra inner records are allowed. The native implementation validates
-the whole inner byte vector, including unused entries. Comparisons of
+Extra inner records are allowed. The native implementation checks selected child indices, inner witnesses and child exits in route order. Comparisons of
 witness compatibility assume canonical Molecule encoding. Malformed
 unselected bytes can meet different checks in the original lazy reader.
 
@@ -36,8 +35,7 @@ exit status and remains a trusted dependency. Review its exact program
 as well as the child code. The native parent cannot receive the PoC's
 separate two- or three-argument invocation from another process. The
 nested tests call an external Rust port as the nested program. They
-exercise its existing argv cursor path. The registry configuration path
-and the separate wrapper are outside the direct Lock study.
+exercise its existing argv cursor path. The registry and wrapper have separate entries below.
 
 ## Reproduction and test scope
 
@@ -70,57 +68,47 @@ ordering of child failures and nested calls. Two additional native controls
 omit or alter the pinned adapter and require rejection before any child
 starts. One VM-fault control preserves the 2023 syscall result.
 
-| Current Data2 group | Accepted cycles | Rejected cycles | Total cycles | Parent stack | Parent touched | Largest sum of VM touched bytes |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Rust ABI port | 5,005,003 | 2,945,456 | 7,950,459 | 2,912 | 634,880 | 2,330,624 |
-| CellScript with adapter | 5,562,397 | 2,143,773 | 7,706,170 | 5,152 | 32,768 | 3,399,680 |
+## Registry and wrapper
 
-All 16 successful and 17 rejected cases agree on the verdict. The
-33-case sum falls 3.07%. Successful paths cost 11.14% more in aggregate
-and rejected paths cost 27.22% less. The case mix is deliberately skewed
-toward boundaries. The three-invocation route costs 556,384 versus
-776,574 cycles. One invocation costs 234,623 versus 282,353. An explicitly
-empty route costs 74,144 versus 23,873. A 4,097-byte child argument costs
-989,995 versus 618,041. The PoC retains its original logging.
-All failure exits differ. Multiple-failure cases can also differ in when
-they stop. For example, the native parent validates the inner vector count
-before it starts any child.
+The [Type](../registry/src/main.cell) binds the initial hash to the first
+packed input and absolute output index. Its [shared range logic](../ranges/src/main.cell)
+checks disjoint inputs, complete output coverage and ordered adjacency.
+Insertion preserves the original head Lock, capacity and data after the
+next hash. Each new owner Lock must occur exactly once among the inputs.
+The implementation walks endpoints by scanning outputs, so large batches
+can cost more than the original in-memory sort.
 
-Stack measures maximum observed guest stack-pointer displacement from
-entry after argv. The highest per-VM displacement across these cases
-equals the respective parent maxima. Touched bytes count guest pages,
-including loaded programs and VM accesses. The last column sums those
-bytes separately per VM and takes the largest case. Sequentially executed
-children make that sum different from peak live memory. These observations
-provide no host RSS or universal memory bound.
+The [wrapper](../wrapper/src/main.cell) identifies registry inputs and
+validates the same chain. An unchanged insertion head can finish locally.
+When a dependency supplies the range, it checks the registry, wrapper code,
+hash type, interval and the committed Script on the direct witness path.
+The immutable original wrapper rechecks dynamic routes, interprets the
+configuration or lazy witness and builds the variable arguments for EXEC.
+A missing engine rejects. The [joint transaction](joint.json) combines
+an insertion head, a spending asset and the registry Type. Its three
+measured groups sum to 622,191 cycles and 860 transaction bytes upstream,
+874,885 cycles and 897 bytes in the translation. These tests exercise
+CKB-VM. [Signed node spends](SIGNED.md) cover the direct Lock.
 
-## Size, maintenance and verification
+## Cost of the paired groups
 
-| Program | ELF bytes | Occupied CKB at 41 bytes overhead per code Cell |
-| --- | ---: | ---: |
-| Historical parent | 91,160 | 91,201 |
-| Current Rust port | 91,000 | 91,041 |
-| Native parent | 17,152 | 17,193 |
-| Adapter | 9,368 | 9,409 |
-| Native parent and adapter | 26,520 | 26,602 |
+| Entry | Arm | Pairs | Cycles | Tx B | Packed witness B | Payload B | Instructions | ECALL | Peak stack B | Peak touched B |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Direct | reference | 33 | 7,950,459 / 989,995 | 27,850 / 4,610 | 17,635 / 4,302 | 17,223 / 4,290 | 2,195,277 / 460,319 | 414 / 28 | 2,912 | 634,880 |
+| Direct | native | 33 | 8,389,674 / 770,428 | 29,145 / 4,647 | 17,635 / 4,302 | 17,223 / 4,290 | 1,048,343 / 204,061 | 1,304 / 86 | 5,328 | 634,880 |
+| Registry | reference | 25 | 2,569,605 / 217,079 | 15,068 / 1,087 | 100 / 4 | 0 / 0 | 1,000,454 / 101,576 | 410 / 38 | 2,976 | 622,592 |
+| Registry | native | 25 | 2,241,191 / 259,860 | 15,068 / 1,087 | 100 / 4 | 0 / 0 | 783,299 / 99,504 | 984 / 127 | 3,872 | 28,672 |
+| Wrapper | reference | 18 | 2,491,407 / 261,764 | 12,862 / 1,135 | 2,052 / 114 | 1,836 / 102 | 782,316 / 84,704 | 305 / 28 | 3,232 | 663,552 |
+| Wrapper | native | 18 | 2,481,525 / 458,268 | 13,454 / 1,172 | 2,052 / 114 | 1,836 / 102 | 597,262 / 118,620 | 694 / 67 | 4,560 | 663,552 |
 
-This assumes an empty-args code Lock, no Type, an 8-byte capacity and
-33 bytes of Lock fields. The [local node](SIGNED.md) funds each code Cell
-with an extra 100 CKB above ELF length. Shared child and auth binaries
-are excluded from both sides. The native and adapter binaries together
-are 70.86% smaller than the port. The historical parent's three Rust
-modules span 248 lines. The CellScript parent uses 134 lines and the
-adapter uses 69, counting blank lines and comments. Generated Molecule
-code and support libraries are outside this measure. The native author
-still maintains the table bounds, byte offsets, shim and deployment pin.
-
-The [public compiler report](compiler.json) binds exact source and
-binary digests, checker evidence, ProofPlan and effects. The independent
-checker verifies structural and typed lowering claims. The 46 covered
-records include one trusted-external claim. The checker has no internal
-proof of shim, child or signature semantics. Five contextual reads
-cover dependency cardinality, data, Type, group Lock and witness. Process
-effects are SPAWN and WAIT. Lifecycle effects are empty. The
-[separate admission replay](../research/admission/README.md) checks the
-same ELF in both assurance modes at schema 81. Script executions remain finite
-observations with no production equivalence claim.
+Totals / maxima include rejected groups. Stack and touched pages use the
+largest individual VM, including children. The [direct](results.json),
+[registry](registry.json) and [wrapper](wrapper.json) groups agree on all
+76 numeric exits. The missing-engine control is additional. All three
+[checked builds](compiler.json) report zero strict issues.
+The direct ELF is 17,008 B and its adapter is 9,368 B compared
+with the 91,000 B port. The registry uses 20,272 B
+versus 76,232 B. The wrapper adds 21,688 B to its
+116,856 B external dependency when dynamic execution is required. These
+are code lengths before deployment overhead. No production equivalence
+is claimed.

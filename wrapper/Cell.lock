@@ -1,0 +1,28 @@
+version = 5
+schema = "cellscript-lock-v0.30-single-package-coordinate-v1"
+resolver_model = "single-package-coordinate-v1"
+
+[package]
+edition = "2027"
+name = "wrapper"
+version = "0.1.0"
+source_hash = "172c1ae175fbd71551ecd865e29460200b0ea964ab865228ad6e7dd2ed611d87"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[root]
+manifest_digest = "sha256:0b93cdacc4b731c82c324bb5c1f8411c9fafe3234824cc16558c62c7b67f2fda"
+
+[root.dependencies]
+ranges = "ranges@0.1.0|path:../ranges|compiler=3d302e33332e302d616c7068612e32|env=default|features=default"
+
+[dependencies."ranges@0.1.0|path:../ranges|compiler=3d302e33332e302d616c7068612e32|env=default|features=default"]
+name = "ranges"
+version = "0.1.0"
+source_hash = "81528734ec7f5a3b27fcfd788dfe9c280a88c63cbf159eb7484458b0b279e637"
+manifest_digest = "sha256:c843156e55f742f72bd55fdbb3e0ca9631a1b5258544c1b253b64ed7b0414807"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[dependencies."ranges@0.1.0|path:../ranges|compiler=3d302e33332e302d616c7068612e32|env=default|features=default".source.Path]
+path = "../ranges"

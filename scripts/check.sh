@@ -10,5 +10,8 @@ cargo fmt --check --manifest-path adapter/Cargo.toml
 rustfmt --edition 2021 --check research/abi/spawn_v2.rs
 cargo test --locked --test pair -- --test-threads=1
 cmp docs/results.json target/results.json
+cmp docs/registry.json target/registry.json
+cmp docs/wrapper.json target/wrapper.json
+cmp docs/joint.json target/joint.json
 ./scripts/historical.sh
 cmp docs/historical.tsv target/historical/rows.tsv

@@ -8,7 +8,7 @@
     "typed_semantics": "verified",
     "version": "0.33.0-alpha.2"
   },
-  "compiler": "e98a6b3c80d199c7f690f345ae59c722c020971e",
+  "compiler": "ff66ab053e07440c522b0b68929be8cb2570d69d",
   "covered_runtime_features": [
     "ckb-blake2b",
     "ckb-exact-span-hash",
@@ -25,6 +25,24 @@
     "witness-u8-exact:Witness#0",
     "source-cell-dep:CellDep#0",
     "cell-source-count:SourceView#0",
+    "combine::policy::CombineError::InvalidSlice",
+    "combine::policy::CombineError::InvalidSlice",
+    "combine::policy::CombineError::InvalidSlice",
+    "combine::policy::CombineError::InvalidSlice",
+    "combine::policy::CombineError::InvalidSlice",
+    "combine::policy::CombineError::InvalidSlice",
+    "combine::policy::CombineError::InvalidSlice",
+    "combine::policy::CombineError::ConfigMismatch",
+    "combine::policy::CombineError::WrongFormat",
+    "combine::policy::CombineError::WrongFormat",
+    "combine::policy::CombineError::WrongFormat",
+    "combine::policy::CombineError::WrongFormat",
+    "combine::policy::CombineError::WrongFormat",
+    "combine::policy::CombineError::RouteOutside",
+    "combine::policy::CombineError::ChildOutside",
+    "combine::policy::CombineError::InvalidSlice",
+    "combine::policy::CombineError::InnerOutside",
+    "combine::policy::CombineError::InvalidSlice",
     "ckb-source-view",
     "ckb-witness-args",
     "source-group-input:GroupInput#0",
@@ -55,7 +73,10 @@
     "cell-data-hash-require:SourceView#$adapter",
     "spawn-child-exit-checked:Process#n/a",
     "spawn-wait-checked:CellDep#$adapter",
-    "spawn-target-and-checked-child-exit"
+    "spawn-target-and-checked-child-exit",
+    "combine::policy::CombineError::UnlockFailed",
+    "combine::policy::CombineError::WrongHashType",
+    "combine::policy::CombineError::MissingChild"
   ],
   "effects": {
     "context_reads": [
@@ -96,10 +117,10 @@
       "wait"
     ]
   },
-  "elf_bytes": 17152,
-  "elf_sha256": "104fcce4282333f978a56dfcbcdb9b915a89a003818ab29f5fbda2f398f04464",
-  "proof_plan_sha256": "68c9e3cc13f910ca00530c6c9bbb4ae786e8b6d82312c1b11518a68ee64a6d47",
-  "proof_records": 46,
+  "elf_bytes": 17008,
+  "elf_sha256": "271b63ef86c1adc0f6f13ed436bbe988bdb01f7d1a92a0b93a6cd2c8f0d82b99",
+  "proof_plan_sha256": "840e95435cda6b177d0773d2d3180987e96904b17496cfbef6cf27f52df0c19a",
+  "proof_records": 67,
   "reference": {
     "adapter": {
       "bytes": 9368,
@@ -126,6 +147,16 @@
       "data_hash": "dc5ccdf56d8ebdaac3e95a3516285c670f93c74f5d57fc1de5b85d8f621cebc2",
       "sha256": "4d5d5eb3ddaf5863b4c20ab52fb36ce6321f8e3a5d26e17aa1f23c0cd53425b1"
     },
+    "global-registry": {
+      "bytes": 76232,
+      "data_hash": "c99b6800b32fc6aafe46cdd1edb4331f84cfb6f413407150d339a510e7bc2559",
+      "sha256": "597b442d7b676c3f44184db8473e0ad3d1beafe7a1eb348fb14e3389e4b03c37"
+    },
+    "lock-wrapper": {
+      "bytes": 116856,
+      "data_hash": "64f6bc55d73c58f9e6527a2a730999c94b40d606a751fdd92d0c93bec9c397b6",
+      "sha256": "098dd16c394149fc94b23f0cf3c4b1e43fc53b155e36772ff7c059aeef8f6ada"
+    },
     "oracle": {
       "bytes": 91160,
       "data_hash": "eb3c26d4dc86bb751c5793f4654eccaddefba4cb3ecf9a85e5d2293de46a7b14",
@@ -142,12 +173,26 @@
       "sha256": "52d7d0a8a553038718865c68194ca467c94bb4accd78b0416f7e5f09c986f3a3"
     }
   },
+  "registry": {
+    "elf_bytes": 20272,
+    "elf_sha256": "0d4d621e6c6691ed2ec1f9f756306b883ea5a991b77a9ad7abfa312e40cff1e9",
+    "proof_records": 86,
+    "semantic_equivalence_claimed": false,
+    "strict_issues": 0,
+    "trusted_verifiers": []
+  },
   "semantic_equivalence_claimed": false,
-  "source_sha256": "f0381d23e59e6087164419573fd6497ba45dca21e43164b61c4dba23aa2ede40",
+  "source_sha256": "4306e71d0300b6b2292ce669bda5b6f65332e01dc552f7732cf5ab7fb912d629",
   "strict_issues": 0,
   "trusted_verifier": {
     "adapter": "hex4-v1",
     "applicability": "Forward a selected dependency, hex ChildScript args and the original offset:size witness cursor",
+    "child_rejection": {
+      "declaration": "CombineError",
+      "exit": 84,
+      "module": "combine::policy",
+      "variant": "UnlockFailed"
+    },
     "code_hash": "8f0d4204cbdcd21527ca59cc89412c08394e05e25f78205647cded9893e2d8fc",
     "compiler_proves_internal_semantics": false,
     "evidence_tier": "trusted-external",
@@ -165,5 +210,34 @@
     "trust_basis": "Rebuild and pin the complete shim ELF. The compiler does not prove shim or child behavior.",
     "version": 1
   },
-  "upstream": "446fc2a3dc1d476b35fa47e44eae9ed92c0d6179"
+  "upstream": "446fc2a3dc1d476b35fa47e44eae9ed92c0d6179",
+  "wrapper": {
+    "elf_bytes": 21688,
+    "elf_sha256": "53aa9b57774be0514de3465cf2d206a13340e7970421dee61067bf5d7326d649",
+    "proof_records": 128,
+    "semantic_equivalence_claimed": false,
+    "strict_issues": 0,
+    "trusted_verifiers": [
+      {
+        "adapter": "u8-args-v1",
+        "applicability": "Only dynamic wrapped execution from the calling group",
+        "code_hash": "64f6bc55d73c58f9e6527a2a730999c94b40d606a751fdd92d0c93bec9c397b6",
+        "compiler_proves_internal_semantics": false,
+        "evidence_tier": "trusted-external",
+        "guarantees": [
+          "Forward the original witness cursor, arguments and optional configuration to the selected child",
+          "Resolve configuration by registry ID and wrapped hash"
+        ],
+        "hash_type": "data",
+        "identity_binding": "runtime-load-cell-data-hash-before-delegation-v1",
+        "name": "wrapped-exec",
+        "operation": "exec",
+        "schema": "cellscript-trusted-external-verifier-v1",
+        "scope": "lock:unlock",
+        "source_identity": "Cryptape ckb-combine-lock-poc 446fc2a3dc1d476b35fa47e44eae9ed92c0d6179 lock-wrapper",
+        "trust_basis": "Rebuild the unmodified lock-wrapper using scripts/build.sh",
+        "version": 1
+      }
+    ]
+  }
 }

@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: MIT
+module combine::registry;
+
+error RegistryError {
+    Malformed = -1,
+    InvalidInitHash = 50,
+    Conflict = 51,
+    ForeignType = 52,
+    BrokenChain = 53,
+    Changed = 54,
+    MissingOwner = 55,
+    DuplicateOwner = 56,
+    InvalidInitValues = 57,
+}
+
+use ranges::{check, registered, prefix, Status};
+
+struct Origin has copy, drop, store, fixed, serializable, non_linear {
+    since_value: u64,
+    previous_tx: Hash,
+    previous_index: u32,
+    output_index: u64,
+}
+
+fn initial_hash(index: u64) -> Hash {
+    let input = source::input(0);
+    return ckb::hash_data_packed(new Origin {
+        since_value: ckb::input_since_at(input),
+        previous_tx: ckb::input_out_point_tx_hash(input),
+        previous_index: ckb::input_out_point_index(input),
+        output_index: index,
+    });
+}
+
+pub action verify() -> u64 {
+    let registry = ckb::current_script_hash();
+    if ckb::cell_count(source::group_input(0)) == 0 {
+        let mut index: u64 = 0;
+        while !registered(source::output_view(index), registry) { index += 1; }
+        let head = source::group_output_view(0);
+        let args = prefix();
+        let word = encoded_size::<Hash>();
+        require ckb::cell_type_size(head) == args + word else RegistryError::InvalidInitHash;
+        require Hash::from_bytes(ckb::cell_type_args32(head)) == initial_hash(index) else RegistryError::InvalidInitHash;
+        require ckb::cell_lock_size(head) >= args + 2 * word else RegistryError::Malformed;
+        for i in 0..32 {
+            require ckb::cell_lock_u8(head, args + word + i) == 0 else RegistryError::InvalidInitValues;
+        }
+        require ckb::cell_data_size(head) >= word else RegistryError::InvalidInitValues;
+        let next = ckb::cell_data_bytes32(head, 0);
+        for i in 0..32 {
+            require next[i] as u64 == 255 else RegistryError::InvalidInitValues;
+        }
+        return 0;
+    }
+    let result = check(registry, false);
+    require result != Status::Malformed else RegistryError::Malformed;
+    require result != Status::Conflict else RegistryError::Conflict;
+    require result != Status::Forbidden else RegistryError::ForeignType;
+    require result != Status::Broken else RegistryError::BrokenChain;
+    require result != Status::Changed else RegistryError::Changed;
+    require result != Status::MissingOwner else RegistryError::MissingOwner;
+    require result != Status::DuplicateOwner else RegistryError::DuplicateOwner;
+    require result == Status::Complete;
+    return 0;
+}
